@@ -30,3 +30,7 @@ Run `shasum -a 256 -c SHA256SUMS` in the repository root. Unpack the proof ZIP a
 The core used warnings as errors. In `DiagonalCARRelation` Lean inferred an index in two Kronecker lemmas. The other 434 modules disabled automatic implicit variables. An explicit-index comparison found matching types, levels and values for all 26 shared declarations under Lean expression comparison.
 
 The manuscript records author contributions and use of OpenAI Codex below the abstract. Contact [armotresearch@gmail.com](mailto:armotresearch@gmail.com).
+
+---
+
+[Voluntary gifts](https://alirezmota-zo.github.io/donate)
