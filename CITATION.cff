@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "Please cite the accompanying preprint when using the results or proof files."
+title: "Four fixed settings for fermionic negativity on a balanced four-mode cut"
+version: "2026-12-27"
+authors:
+  - family-names: Motavalli
+    given-names: Ali Reza
+    orcid: "https://orcid.org/0009-0002-7640-125X"
+preferred-citation:
+  type: unpublished
+  title: "Four fixed settings for fermionic negativity on a balanced four-mode cut"
+  authors:
+    - family-names: Motavalli
+      given-names: Ali Reza
+      orcid: "https://orcid.org/0009-0002-7640-125X"
+  year: 2026
+  notes: "Preprint dated 27 December 2026."

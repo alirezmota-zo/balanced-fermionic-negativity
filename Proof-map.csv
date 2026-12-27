@@ -1,0 +1,15 @@
+Passage,Statement,Coverage,Path in proof ZIP,Line,Declaration
+Theorem 1.1,Four fixed settings suffice for a specified balanced cut,"Earlier construction, Lean",Core/sources/ActualBalancedFourPVMFinal.lean,28,MatchingNegativity.actual_balanced_four_pvm_recovery
+Section 1.3,Determinant one and padding,Lean,Core/sources/SOThreshold.lean,32,MatchingNegativity.GlobalBasis.so_four_upper
+Sections 3–9,Contradiction for three frames,Lean,Core/sources/ActualExclusion.lean,40,BranchNext.PlaneBridge.incompatible
+Theorem 1.1,Lower bound on any fixed orthogonal list,Lean,Core/sources/BalancedFixed.lean,40,MatchingNegativity.GlobalBasis.balanced_fixed_lower
+Theorem 1.1,Existence at length k iff k ≥ 4 for O(8),Lean,Core/sources/BalancedFixed.lean,45,MatchingNegativity.GlobalBasis.balanced_fixed_orthogonal
+Theorem 1.1,Existence at length k iff k ≥ 4 for SO(8),Lean,Core/sources/BalancedFixed.lean,59,MatchingNegativity.GlobalBasis.balanced_fixed_settings
+Theorem 1.2,Fixed directions before radius and small positive amplitude,Lean,Core/sources/BalancedPersistent.lean,10,MatchingNegativity.GlobalBasis.balanced_fixed_rays
+Section 10.1,Difference of trace norms along fixed directions,Supplementary Lean,DirectionalLimits/RayRadical.lean,28,MatchingNegativity.GlobalBasis.ray_radical_limit
+Section 10.1,Difference of natural logarithms,Supplementary Lean,DirectionalLimits/RayLog.lean,7,MatchingNegativity.GlobalBasis.ray_log_limit
+Section 10.1,Signed leading term for unequal split invariants,Supplementary Lean,DirectionalLimits/PhysicalRays.lean,16,MatchingNegativity.GlobalBasis.physical_ray_limit
+Section 10.1,Signed leading term with physical persistent witnesses for k < 4,Supplementary Lean,DirectionalLimits/PhysicalRays.lean,54,MatchingNegativity.GlobalBasis.balanced_fixed_rays_limit
+Section 10.1,Single-direction series through order four and O(t^6) remainder,Written,,,
+Corollary 10.1,"Common menu across seeds and histories on fresh copies, including stopping",Written,,,
+Corollary 10.1,Two-point worst-case risks with a pair-dependent target gap,Written,,,

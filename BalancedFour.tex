@@ -1,0 +1,1640 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs}
+\DeclareMathSizes{10.95}{10.95}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareFontFamily{OML}{lmm}{\skewchar\font127}
+\DeclareFontShape{OML}{lmm}{m}{it}{<->lmmi10}{}
+\DeclareFontShape{TU}{lmtt}{m}{n}{<->"[lmmono10-regular]:"}{}
+\usepackage[hidelinks,pdfauthor={Ali Reza Motavalli},
+pdftitle={Four fixed settings for fermionic negativity on a balanced four-mode cut},pdfsubject={Exact joint laws under global orthogonal rotations}]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\raggedbottom
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
+\newcommand{\lean}[1]{{\small\texttt{#1}}}
+\newcommand{\arx}[1]{\href{https://arxiv.org/abs/#1}{\texttt{arXiv:#1}}}
+\title{Four fixed settings for fermionic negativity\\on a balanced four-mode cut}
+\author{Ali Reza Motavalli\thanks{Independent researcher. Email: \href{mailto:armotresearch@gmail.com}{\texttt{armotresearch@gmail.com}}.}\\[14pt]\small\itshape For Zohre\\[8pt]}
+
+\date{27 December 2026\\[3pt]{\small\itshape Preprint}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\begin{document}
+\maketitle
+\begin{abstract}
+Four fixed occupation measurements suffice to determine fermionic logarithmic negativity across a specified two-mode versus two-mode cut of a centered Gaussian state. We prove the converse even when each measurement can mix all eight Majorana axes and returns the entire labelled probability law. For any three settings there are two fixed covariance perturbations along which the laws agree and the negativities differ at every sufficiently small positive amplitude. The states are positive definite and approach the maximally mixed state. The proof turns absence of such a pair into two identities for simple bivectors. These identities force the span of the twelve measured bivectors to contain a particular ten-dimensional space of skew operators. We show that no three orthogonal frames can satisfy this inclusion.
+\end{abstract}
+
+\noindent\textbf{Use of AI:} The author contributed to problem selection, critical interrogation of intermediate arguments, and the direction of solution strategies. The author used OpenAI Codex for mathematical development, Lean formalization, computation, reference checks, drafting and revision.
+
+\section{Introduction}
+
+An occupation measurement records four bits on four fermionic modes. Repeating it in a fixed basis gives access, in the exact-data model, to the probabilities of all sixteen strings. Can three such laws determine one scalar entanglement measure even when they leave the state undetermined? For logarithmic negativity the answer depends on which states and which changes of basis one allows. We consider centered Gaussian states with pairing allowed, and permit a different global orthogonal change of Majorana axes in every setting.
+
+The construction in~\cite[Theorem~6.1 and Sections~6--7]{majorana} gives four settings for a balanced cut. Section~16 of that paper asks whether the count can be reduced. Our argument addresses this question by seeking pairs of states with identical observations. It suffices to look in an arbitrarily small neighborhood of the maximally mixed state.
+
+\subsection{States and observations}
+
+Write \(V=A\oplus B\) for the real Euclidean space of eight Majorana axes. Choose any four coordinate axes for \(A\) and the remaining four for \(B\). These sets need not respect the original pairing into complex modes. We also use \(A\) for the chosen index set. On the sixteen-dimensional Fock space the self-adjoint Majoranas obey
+\[
+ \gamma(u)\gamma(v)+\gamma(v)\gamma(u)=2\langle u,v\rangle I,
+ \qquad \gamma(u)=\sum_i u_i\gamma_i .
+\]
+The inputs are positive semidefinite density matrices of trace one with vanishing odd moments and even moments given by Wick's rule. In particular, for an ordered list of distinct axes, the even moment is the Pfaffian formed from its two-point expectations. Put
+\[
+ \Gamma(u,v)=\tfrac i2\operatorname{tr}\bigl(\rho[\gamma(u),\gamma(v)]\bigr).
+\]
+This is a real skew form. For orthogonal axes the two-point expectation is \(-i\Gamma(u,v)\). We allow singular states and impose no particle-number constraint or restriction to a single parity sector. For the relation between quasi-free states and Pfaffian occupation statistics see Koshida~\cite[Proposition~1.3]{Koshida} and Bardenet, Fanuel and Feller~\cite[Proposition~4.9]{BFF}.
+
+Partial time reversal on \(A\) multiplies the ordered Majorana monomial indexed by \(S\) by \(i^{|S\cap A|}\), extended linearly~\cite[Eqs.~(15) and (20)]{SSR}. Our target is
+\[
+ \mathcal E_A(\rho)=\log\|\rho^{R_A}\|_1,
+ \qquad \|D\|_1=\operatorname{tr}\sqrt{D^*D},
+\]
+with natural logarithm. Evaluation from a given covariance matrix is a different question from identifying this value from occupation data. For covariance formulas see, for example, Matsuda and Gong~\cite[Eqs.~(4)--(7)]{MG}.
+
+A setting \(G\) consists of a real orthonormal row basis of \(V\) and an ordered perfect matching of its rows. Write \((u_j,v_j)\), \(1\le j\le4\), for these oriented pairs. The four observables \(P_j=i\gamma(u_j)\gamma(v_j)\) are commuting Hermitian involutions. The data are
+\begin{equation}\label{eq:law}
+ p_G^\rho(s)=\operatorname{tr}\left(\rho\prod_{j=1}^4
+                 \frac{I+s_jP_j}{2}\right),\qquad s\in\{-1,1\}^4.
+\end{equation}
+A list \(G_1,\ldots,G_k\) \emph{determines} the target if, for any two inputs, equality of the labelled laws for every setting implies equality of \(\mathcal E_A\). The list may depend on the cut and is fixed before any observations.
+
+\begin{theorem}[Fixed settings]\label{thm:main}
+For each such cut and every integer \(k\ge0\), a determining list of length \(k\) exists if and only if \(k\ge4\). This holds both for row bases in \(O(8)\) and for row bases in \(SO(8)\).
+\end{theorem}
+
+\begin{theorem}[Persistent collisions]\label{thm:rays}
+For each fixed list of length \(k<4\), there are two simple or zero real bivectors \(E,F\) such that the following holds for every \(\varepsilon>0\). For all sufficiently small \(t>0\), the Gaussian states \(\rho_E(t),\rho_F(-t)\) of covariances \(tE,-tF\) are positive definite and each is within \(\varepsilon\) of \(I/16\) in operator norm. They satisfy
+\[
+ p_{G_i}^{\rho_E(t)}=p_{G_i}^{\rho_F(-t)}\quad(1\le i\le k),
+ \qquad
+ \mathcal E_A(\rho_E(t))\ne\mathcal E_A(\rho_F(-t)).
+\]
+In particular the directions are fixed before the neighborhood is chosen.
+\end{theorem}
+
+The cut is specified in advance. Corollary~\ref{cor:menu} treats feedback and randomization within a fixed menu. We make no claim for unrestricted adaptive settings, a single list for every cut or a uniform gap. The model uses one copy per measurement without auxiliary modes.
+
+\subsection{Related measurements and a coordinate example}
+
+For signed permutations of the given axes, a missing crossing pair \(p,q\) makes the
+perturbation \((I+t\,i\gamma_p\gamma_q)/16\) invisible against \(I/16\).
+Their full laws agree for \(|t|<1\), whereas the first target equals
+\(\tfrac12\log(1+t^2)\) and the second vanishes. This is the example
+of~\cite[Section~8]{AM} with mixed spectator modes. Three coordinate
+settings cover at most twelve of the sixteen crossing pairs. Thus on
+this subclass even the fixed-direction phenomenon follows from that
+example. The exact count for coordinate matchings is seven in four
+modes~\cite[Theorem~1.1]{majorana}. See also~\cite[Appendix~C]{BBO}
+for grouping fermionic bilinears. Global changes of basis can involve
+every crossing coordinate in a single frame, so the missing-pair
+argument no longer applies.
+
+Rubin~\cite[Proposition~4.17(i)
+and Remark~4.18]{RubinH} proves that the one-copy laws for opposite parameters
+\(\theta,-\theta\) in the pairing subspace coincide whenever every
+effective POVM element commutes with total number. Here we
+also require unequal values of a specified partial-time-reversal norm,
+and permit frames that mix creation and annihilation operators.
+Majsak, McNulty and Oszmaniec~\cite[Section~II B and Fig.~1]{MMO}
+use an additional random Majorana operation per sample. The
+fixed and adaptive lower bounds for maximal crossings in~\cite[Sections~8--9]{majorana}
+concern one mode on the smaller side. Here each party has four
+Majorana axes.
+
+\subsection{The four settings and the converse strategy}
+
+For sufficiency we use the explicit construction of~\cite{majorana}. In each of four settings one side undergoes a specified Cayley rotation, with two settings rotating each side. Pair corresponding axes across the cut. The sixteen means recover the crossing block \(X\) of the covariance. Subtracting the two-pair moments from the corresponding minors of the rotated \(X\) gives twenty-four linear observations of the outer product of the two local skew blocks, written in six coordinates each. The cited construction checks that the kernel contains no nonzero matrix of rank at most two. This distinguishes all such outer products, since their differences have rank at most two. This uses the rank criterion of Eldar, Needell and Plan~\cite{ENP}, recalled by Xu~\cite[Lemma~2.1]{Xu}, and the polynomial independence test of Johnston, Lovitz and Vijayaraghavan~\cite[Theorem~2]{JLV}. The recovered data determine the trace norm by~\cite[Section~7]{majorana}. Each Cayley rotation has determinant one since its skew generator \(S_j\) satisfies \(\det(I+S_j)=\det(I-S_j)\). Repeating a setting pads the list to any larger size.
+
+For the converse we use states with covariance of rank at most two, whose occupation laws are affine functions of their pair means. In the absence of a persistent collision, two identities must hold whenever a hidden form is written as the sum of two simple or zero bivectors. The first part of the proof forces the crossing measurements to have rank six and constrains both local blocks. The key remaining step uses two splittings of the \emph{same} form to produce a common four-dimensional space of scaled isometries. The final contradiction uses the grouping of the twelve planes into three orthogonal frames.
+
+\section{A necessary test on simple bivectors}\label{sec:split}
+
+Extend a shorter list, even an empty one, to three settings. Let \(L:\Lambda^2V\to\mathbb R^{12}\) record the twelve pair means of this triple. Write
+\[
+ u\wedge v=uv^\top-vu^\top,\qquad
+ H=\begin{pmatrix}H_A&X_H\\-X_H^\top&H_B\end{pmatrix}.
+\]
+The bivector inner product is half the Frobenius pairing of the corresponding skew matrices. Each row of \(L\) pairs \(H\) with a unit simple bivector. Call \(H\) \emph{hidden} if \(L(H)=0\). Put
+\[
+ c_E=\|X_E\|_F^2,\qquad d_E=4\|E_A\|^2\|E_B\|^2 .
+\]
+
+\begin{proposition}\label{prop:split}
+If a triple has no pair of the kind in Theorem~\ref{thm:rays}, every pair of simple or zero bivectors satisfies
+\begin{equation}\tag{S}\label{eq:S}
+ L(E+F)=0\quad\Longrightarrow\quad(c_E,d_E)=(c_F,d_F).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Write \(E=\lambda\,u\wedge v\) with \(u,v\) orthonormal, allowing \(\lambda=0\). The matrix
+\[
+ \rho_E(t)=\tfrac1{16}\bigl(I+t\lambda\,i\gamma(u)\gamma(v)\bigr)
+\]
+has trace one, is positive definite for \(|t\lambda|<1\) and lies at operator distance \(|t\lambda|/16\) from \(I/16\). Orthogonality of Majorana monomials for the trace pairing gives its covariance \(tE\), vanishing odd moments and zero moments on products of four or more distinct axes. These are precisely the Wick moments since every larger Pfaffian of a rank-at-most-two form vanishes. The same calculation holds in any orthonormal frame.
+
+If \(m_j\) are the four means in one such state, expansion of~\eqref{eq:law} gives
+\[
+ p_G(s)=\tfrac1{16}\bigl(1+\textstyle\sum_j s_jm_j\bigr).
+\]
+This use of the means depends on the rank restriction. For a hidden sum the states of covariances \(tE\) and \(-tF\) therefore have identical full laws.
+
+We give the two-mode norm calculation to specify the signs and normalization. See also~\cite[Appendix~A, Eqs.~(A7)--(A13)]{SR} and~\cite[Sections~4--5]{majorana}. The support of \(E\) projects to at most two dimensions on each side. Complete each projection to a plane. Local orthogonal changes induce trace-preserving star automorphisms of the Clifford algebra and preserve the two exterior degrees, hence preserve the trace norm after reversal. Ordering the four active axes first leaves a tensor factor equal to the normalized identity on the other modes. Its trace norm is one.
+
+Diagonalize the active crossing block by local orthogonal changes. With the active \(A\) axes first, set
+\[
+ P=i\gamma_1\gamma_2,\quad Q=i\gamma_3\gamma_4,\quad
+ U=i\gamma_1\gamma_3,\quad W=i\gamma_2\gamma_4.
+\]
+The active state is \((I+t(aP+bQ+xU+yW))/4\). The zero Pfaffian gives \(ab=xy\). On the two-dimensional subspace \(PQ=zI\), \(z=\pm1\), we have \(Q=zP\) and \(W=-zU\). Four times the reversed density restricts to
+\[
+ D_z=I+t\bigl((-a+zb)P+i(x-zy)U\bigr).
+\]
+The two involutions \(P,U\) anticommute. The determinant \(\det D_z=1-t^2[(-a+zb)^2-(x-zy)^2]\) is positive for sufficiently small \(t\). Consequently
+\[
+ \|D_z\|_1^2=\operatorname{tr}(D_z^*D_z)+2|\det D_z|
+             =4\bigl(1+t^2(x-zy)^2\bigr).
+\]
+Adding the two norms and dividing by four gives, since \(c_E=x^2+y^2\) and \(d_E=4x^2y^2\),
+\[
+ R(c,d,t)=\tfrac12\left(\sqrt{1+t^2(c+\sqrt d)}
+                         +\sqrt{1+t^2(c-\sqrt d)}\right).
+\]
+It obeys \(R^4-(1+ct^2)R^2+dt^4/4=0\). Equal logarithms imply a common positive norm \(R\), so subtraction for \(t>0\) yields
+\[
+ (c_E-c_F)R^2=\tfrac{t^2}4(d_E-d_F).
+\]
+If \(c_E\ne c_F\), the two sides have different limits as \(t\downarrow0\). If only \(d_E\ne d_F\), equality is impossible for every positive \(t\) in the interval. A single violation of~\eqref{eq:S} therefore supplies fixed directions with all the stated properties.
+\end{proof}
+
+\section{Hidden forms and measured planes}\label{sec:fixed-support}
+
+Assume~\eqref{eq:S} for every pair of simple or zero bivectors whose sum is hidden.
+Write \(L_A,L_B,L_X\) for the restrictions of \(L\) to
+\(\Lambda^2 A,\Lambda^2 B,A\otimes B\), respectively. We identify a crossing
+matrix \(X\colon B\to A\) with the bivector having upper right block \(X\)
+and zero local blocks. Thus \(a\otimes b=ab^\top\) corresponds to
+\(a\wedge b\). A bivector is \emph{local} if its crossing block vanishes, \emph{crossing} if its crossing block is
+nonzero, and \emph{purely crossing} if both local blocks vanish.
+The support of a bivector is the image of its skew matrix. We use arbitrary
+orientations on \(A,B\) for the Hodge stars. On a four-space call a skew
+matrix \(U\) conformal if \(U^\top U\) is scalar, allowing zero.
+
+\begin{lemma}[Support]\label{lem:fixed-support}
+Let \(H\) be hidden and crossing, of rank at most four. Then \(H\) has
+rank four and \(X_H\) has rank at least two. If the support projects to
+dimension less than four on either side, the local block on that side
+vanishes. If one local block vanishes, the other is conformal.
+\end{lemma}
+
+\begin{proof}
+A rank-two form is simple and would violate (S) in comparison with zero.
+Orient the four-dimensional support \(S\) and write
+\(H\wedge H=h\,\mathrm{vol}_S\), where \(h\ne0\). For fixed
+\(0\ne x\in S\), the equation
+\[
+  2H\wedge x\wedge v=H\wedge H
+\]
+defines an affine hyperplane of \(v\in S\) missing zero, by nondegeneracy.
+It spans \(S\). For every such \(v\) the form \(H-x\wedge v\) has zero
+wedge square and is therefore simple or zero. Let \(R\) be the orthogonal
+projection of the crossing part of \(H\) onto \(\Lambda^2 S\).
+Equality of crossing energies gives
+\[
+  2\langle R,x\wedge v\rangle=\|X_H\|_F^2,\qquad
+  2\langle *_S H,x\wedge v\rangle=h .
+\]
+Comparing the two linear functionals on this spanning set and varying
+\(x\) gives \(R=(\|X_H\|_F^2/h)*_S H\). In particular \(R\) has rank
+four. If \(X_H\) had rank one, or either side projection of \(S\)
+had rank at most one, the restricted crossing form would be simple or zero.
+
+Suppose the projection onto \(A\) has rank below four and \(H_A\ne0\).
+Choose \(0\ne x\in S\cap B\). The local product in (S) forces
+\(H_B=x\wedge v_B\) on the whole hyperplane. Thus \(v\mapsto x\wedge v_B\)
+has rank at most one. Its rank equals the dimension of the projection
+onto \(B\) minus one, so that dimension is two and \(H_B\ne0\).
+Exchanging the sides gives dimension two on \(A\) as well. Now \(S\)
+is the direct sum of its projected planes. On this sum \(R\) is purely
+crossing and the Hodge star preserves the crossing subspace, contradicting
+\(H_A\ne0\). The argument is symmetric.
+
+Finally suppose \(H_B=0\) and \(U=H_A\ne0\). Then \(S\) is the graph
+of a map \(T\colon A\to B\) of rank at least two, and \(H\) is the lift
+of \(U\) along this graph. For \(Tx\ne0\), use the same affine hyperplane
+for \(U\) in \(A\) and lift its simple splits. The two \(B\)-parts are
+opposite and nonzero on a dense subset, since the linear map
+\(v\mapsto Tx\wedge Tv\) is nonzero and the hyperplane spans \(A\).
+The product identity gives
+\(\|x\wedge v\|^2=\|U-x\wedge v\|^2\) throughout the hyperplane.
+The same comparison of linear functionals, followed by density in \(x\),
+gives \(U\) proportional to \(*_A U\). Its two skew scales are therefore
+equal, as is seen in an orthonormal skew normal form.
+\end{proof}
+
+\subsection{The two projection lengths}
+
+Call a plane \emph{split} if it is spanned by one axis from each side.
+The compression of the orthogonal projection onto \(A\) to a plane \(W\)
+is the quadratic form \(u\mapsto\|u_A\|^2\) on \(W\).
+
+\begin{lemma}\label{lem:fixed-plane}
+Every measured plane is split or has scalar compression.
+\end{lemma}
+
+\begin{proof}
+Choose orthonormal axes \(u,v\) diagonalizing the compression on a measured
+plane \(W\), with eigenvalues \(\alpha>\beta\). Such a basis change preserves
+the zero set of the reading. The pair \((1,0)\) gives a split. Otherwise,
+exchanging parties and reversing the order if necessary, assume
+\(1>\alpha>\beta\ge0\). In particular \(u_A\perp v_A\) and \(u_B\perp v_B\).
+Consider hidden forms
+\[
+ H=u\wedge x+v\wedge y,\quad x,y\in W^\perp,\qquad
+ X_H=u_Ax_B^\top-x_Au_B^\top+v_Ay_B^\top-y_Av_B^\top .
+\]
+The parametrization is injective. All four readings in this frame vanish
+automatically, so the space \(K\) of hidden pairs has dimension at least
+\(12-8=4\). The support lies in \(\operatorname{span}(u,v,x,y)\).
+
+Whenever \(H_A=0\), split \(H\) into \(u\wedge(x+s v)\) and
+\(v\wedge(y+s u)\). Their squared norms differ by a constant in \(s\).
+Their \(A\)-parts are opposite and their crossing energies agree. The
+linear coefficient in the difference of the squared \(B\)-norms gives
+\begin{equation}\label{eq:fixed-shift}
+ -(1-\alpha)\langle x_A,v_A\rangle
+ +(1-\beta)\langle y_A,u_A\rangle=0 .
+\end{equation}
+Moreover, in any split with opposite nonzero \(A\)-parts, (S) equates
+the total norms.
+
+Suppose \(\beta>0\). Impose \(x_A\in\operatorname{span}(u_A,v_A)\),
+leaving \(K'\subset K\) of dimension at least two. Its crossing members
+have \(H_A=0\) by Lemma~\ref{lem:fixed-support}. On the subspace with
+\(X_H=0\) the scalar \(\langle x_A,v_A\rangle\) is injective. Indeed if
+it is zero, then \(x_A\) is proportional to \(u_A\) and \(X_H v_B=0\)
+gives \((1-\beta)y_A=-\langle y_A,v_A\rangle v_A\), whence \(y_A=0\).
+Likewise \(X_Hu_B=0\) gives \(x_A=0\), and independence of \(u_A,v_A\)
+gives \(x_B=y_B=0\). Thus the crossing members are dense in \(K'\),
+and \(H_A=0\) on all of \(K'\).
+
+Writing \(x_A=r u_A+b v_A\) now gives \(y_A=b u_A+f v_A\).
+Equation~\eqref{eq:fixed-shift} yields \((\alpha-\beta)b=0\).
+Choose a nonzero member with \(y_A=0\), possible since only \(f\) remains
+to be set to zero. At \(s=1\) the \(A\)-terms are opposite and nonzero,
+so \(\|x\|=\|y\|\). At \(s=0\) the crossing test reads
+\(\alpha\|x\|^2+\|x_A\|^2=\beta\|y\|^2\), using \(x\perp u\) and
+\(x_A\) proportional to \(u_A\). This is impossible.
+
+If \(\beta=0\), then \(v_A=0\) and the projected support on \(A\) has
+dimension at most three. Crossing members of \(K\) thus have \(H_A=0\).
+For the others, multiplying \(X_H=0\) by \(v_B,u_B\) gives \(y_A=x_A=0\).
+Consequently \(x_A\) is proportional to \(u_A\),
+\(y_A\perp u_A\) by \eqref{eq:fixed-shift}, and the crossing test gives
+\[
+ \alpha\|x\|^2+\|x_A\|^2=\|y_A\|^2 .
+\]
+Some \(y_A\ne0\), since otherwise \(x=0\) and \(y_B\perp u_B,v_B\)
+would leave only two dimensions. For such pairs compare
+\(u\wedge(x-t y)\) and \((v+t u)\wedge y\) at \(t=\pm1\).
+Their \(A\)-parts are opposite and nonzero. Averaging the two equalities
+of squared norms gives \(\|x\|=\|y\|\), hence the same holds throughout
+\(K\) by density. Projection to \(y_A\) is now injective into the
+three-space \(A\cap u_A^\perp\), a contradiction.
+\end{proof}
+
+\section{Local stars and split planes}\label{sec:fixed-stars}
+
+The local star at \(0\ne a\in A\) is \(a\wedge A\). Call it regular
+if \(L\) is injective there and singular otherwise. Use the same convention
+in \(B\). For any plane \(W\subset V\), the space \(W\wedge V\) has
+dimension thirteen and consists of forms of rank at most four.
+
+\begin{lemma}\label{lem:fixed-stars}
+Suppose some local star is regular. Then all are regular and no measured plane
+is split. For every pair of unit vectors \(a\in A,b\in B\), the hidden
+subspace of \(\operatorname{span}(a,b)\wedge V\) is nonzero and consists of
+purely crossing forms \(a\otimes u+v\otimes b\) with \(u\perp b,\ v\perp a\)
+and \(\|u\|=\|v\|\).
+\end{lemma}
+
+\begin{proof}
+For \(W=\operatorname{span}(a,b)\) write a hidden member as
+\[
+ H=e\,a\wedge b+a\wedge x+b\wedge y,\qquad x,y\perp W.
+\]
+Splitting it as \(a\wedge(x+t b)+b\wedge(y+(t-e)a)\) gives
+\(\|x_B\|^2+t^2=\|y_A\|^2+(t-e)^2\) for all \(t\), so \(e=0\).
+The split \((a+t b)\wedge x+b\wedge(y-t x)\) then gives
+\(\|x_A\|^2\|x_B\|^2=0\) at \(t=1\) by the product test.
+Similarly \(\|y_A\|^2\|y_B\|^2=0\). If the crossing part is nonzero,
+both \(x_B\) and \(y_A\) are nonzero, so the form is purely crossing
+with \(u=x_B,\ v=-y_A\). Once one such member exists, adding any
+local member shows that every hidden member is purely crossing. Their
+space then has dimension at most three by injection into \(b^\perp\cap B\)
+via \(u\).
+
+Suppose the star at \(a\) is regular. Fix \(b\) and a unit \(c_0\in A\cap
+a^\perp\). For \(t\ne0\) choose a hidden unit form in
+\(\operatorname{span}(a,b+t c_0)\wedge V\), possible by dimension.
+Every local member of this space belongs to \(a\wedge A\). Indeed, in
+\(a\wedge x+(b+t c_0)\wedge y\), zero crossing part gives
+\(t\bar c_0\otimes y_B=\bar y_A\otimes b\) modulo \(\mathbb R a\).
+Subtracting a multiple of \(b+t c_0\) from \(y\) leaves only a multiple
+of \(a\), proving the assertion. The hidden unit form therefore crosses.
+Its support projects onto \(B\) in at most three dimensions, so its
+\(B\)-block vanishes by Lemma~\ref{lem:fixed-support}.
+
+As \(t\to0\), a convergent subsequence gives a hidden unit form in
+\(W\wedge V\) with zero \(B\)-block, since the plane projections converge.
+Regularity at \(a\) excludes a local limit. The preceding split argument
+thus forces every star at \(b\) to be regular. Exchanging parties yields
+the conclusion for every pair. A measured split is impossible since three
+other readings of that frame would vanish on \(W\wedge V\), leaving hidden
+dimension at least four.
+\end{proof}
+
+\subsection{Excluding singular stars}
+
+Set \(r_A=\operatorname{rank} L_A,\ r_B=\operatorname{rank} L_B\) and
+\(c=\operatorname{rank} L_X\). Suppose all stars are singular. For any
+two-plane \(P\subset A\), a hidden \(U+X\) in
+\((P\wedge A)\oplus(P\otimes B)\) has \(X=0\). Indeed take a nonzero
+hidden local blade \(D\) through a line of \(P\). If \(X\ne0\), the forms
+\(U+tD+X\) remain crossing and have rank at most four with zero \(B\)-block.
+Lemma~\ref{lem:fixed-support} makes every \(U+tD\) conformal. The quadratic
+coefficient makes \(D^\top D\) scalar, impossible for rank two. Thus
+\begin{equation}\label{eq:fixed-plane-rank}
+ \operatorname{rank}(L|_{P\wedge V})
+ =8+\operatorname{rank}(L_A|_{P\wedge A}).
+\end{equation}
+In particular \(\ker L_X\) contains no nonzero matrix of rank at most two.
+
+\begin{lemma}[Graph test]\label{lem:fixed-graph}
+Under the singular-star hypothesis, \(r_A,r_B\le2\) imply \(c=12\).
+A triple in which every measured plane is split is impossible.
+\end{lemma}
+
+\begin{proof}
+Suppose \(c\le11\). For any prescribed \(b\ne0\) choose \(0\ne X\in
+\ker L_X\) with \(Xb=0\), since the kernel has dimension at least five.
+Then \(\operatorname{rank}X=3\). For invertible skew \(U\) on \(A\) put
+\[
+ T=-X^\top U^{-1},\qquad
+ H=\begin{pmatrix}I\\ T\end{pmatrix}U\begin{pmatrix}I&T^\top\end{pmatrix}
+   =\begin{pmatrix}U&X\\-X^\top&TX\end{pmatrix}.
+\]
+If \(L_A U=L_B(TX)=0\), the form is hidden. Its support projects to
+rank three on \(B\), so \(TX=0\) by Lemma~\ref{lem:fixed-support},
+impossible since \(\dim\ker T=1\).
+
+To find such a \(U\), take bases of the local test spans from the nonzero
+projected blades. If the \(B\) basis has one plane, choose \(b\) in that
+plane. For two intersecting planes choose \(b\) on their intersection.
+For an empty basis take any \(b\ne0\). In each case \(TXb=0\) kills all
+the \(B\) tests. The at most two \(A\) equations leave a subspace of
+dimension at least four. The Pfaffian has signature \((3,3)\), being half
+the difference of the squared norms of the two Hodge components. A totally
+isotropic space has dimension at most three by projection to the positive
+factor, so an invertible \(U\) exists.
+
+If the \(A\) tests have one of the preceding configurations, exchange the
+parties and repeat the argument, choosing the crossing matrix afresh.
+The remaining case has two complementary
+planes on each side. Choose \(b\) in one \(B\) plane. The other \(B\) test
+is linear in \(U\) after clearing the Pfaffian, since
+\(U^{-1}=-(*_A U)/\operatorname{Pf}(U)\). As a bilinear form in a basis
+adapted to the two \(A\) planes, \(U\) has zero diagonal blocks under
+their tests. Its Pfaffian is proportional to the determinant of the free
+two-by-two rectangle, of signature \((2,2)\). The extra equation leaves
+dimension at least three and hence an invertible choice. This proves \(c=12\).
+
+If all planes are split, there are no local tests. Pick \(a,b\) from one
+split. Even for \(c=12\), the map \(X\mapsto Xb\) on the crossing kernel
+of dimension four takes values in \(a^\perp\). A nonzero \(X\) killing
+\(b\) still exists and the same graph gives a contradiction.
+\end{proof}
+
+\begin{proposition}\label{prop:fixed-regular}
+All local stars are regular. Every measured plane has scalar compression.
+\end{proposition}
+
+\begin{proof}
+Continue to assume all stars singular. First suppose a frame has no split
+planes. On each side the nonzero projected planes \(P_i\) resolve the
+identity as
+\[
+ \sum_i w_i\Pi_{P_i}=I,\qquad \sum_i w_i=2,
+\]
+where \(\Pi_{P_i}\) is the orthogonal projector and \(w_i\) the squared
+projected length of a unit axis, by Lemma~\ref{lem:fixed-plane}. Some two
+planes are complementary. Otherwise any two distinct ones intersect in a
+line. A third missing that line lies in their three-dimensional sum and
+cannot meet a plane extending outside the sum through the line. Thus all
+planes contain one line or all lie in one three-space. Applying the identity
+to that line or to a normal gives a contradiction.
+
+On \(A\), let \(K_1,K_2\) be the orthogonal complements of two complementary
+projected planes. These kernels of the two pairs of axis functionals are
+also complementary. For \(0\ne x\in K_1,\ 0\ne y\in K_2\), there is a
+nonzero hidden blade through \(x+y\). Its other factor must be \(s x+t y\)
+with \(s\ne t\), since the two projected area tests force the components
+in each summand to be proportional. Hence every projected local test in
+all three frames vanishes on \(x\wedge y\). In the direct-sum coordinates
+each test lies in \(\Lambda^2 K_1^*\oplus\Lambda^2 K_2^*\), and simplicity
+forces at most one component to be nonzero. Thus \(r_A\le2\) and, by
+symmetry, \(r_B\le2\).
+
+Within the chosen frame there are consequently only two distinct nonzero
+projected planes per side. They are orthogonal, since the identity resolution
+on the kernel of either projector forces that kernel into the other plane.
+A local measured plane would already give \(c\le11\), contrary to
+Lemma~\ref{lem:fixed-graph}. Otherwise the weights lie strictly between
+zero and one and each projected plane must occur twice. Two measured planes
+sharing the \(A\)-projection share the \(B\)-projection as well, since
+orthogonal \(B\)-projections would contradict orthogonality of the measured
+planes. On this common four-space the two planes have bases
+\[
+ r a_j+s b_j,\qquad -s a_j+r b_j,\qquad j=1,2,
+\]
+with orthonormal pairs on the two sides and \(r^2+s^2=1\). Their crossing
+rows are proportional. Again \(c\le11\), a contradiction.
+
+Every frame therefore has a split. If one frame has just one, with axes
+\(a,b\), its remaining three planes project on the first side into
+\(A\cap a^\perp\). In this three-space the weights sum to \(3/2\).
+Writing the projectors as \(I-n_i n_i^\top\) gives
+\(\sum_i w_i n_i n_i^\top=I/2\), allowing zero weights initially.
+All three weights must be positive and the normals span. Thus the three
+local tests span \(\Lambda^2(A\cap a^\perp)\). Choose \(P\subset A\)
+of dimension two perpendicular to \(a\) and to the first-party axis of a
+split in another frame. Since \(P\wedge(A\cap a^\perp)=\Lambda^2(A\cap
+a^\perp)\), the rank in \eqref{eq:fixed-plane-rank} is at least eleven.
+Both selected split readings vanish there, leaving only ten.
+
+Three splits force four, since each remaining side has dimension one and cannot support a nonzero scaled isometric projection of a plane. With exactly two splits the residual parties have
+dimension two each, giving at most one local test per side up to scale.
+The residual planes are local or complementary graphs as above, leaving
+at most three independent crossing rows in this frame. If each frame has
+two splits, take \(P\) perpendicular to the two first-party split axes of
+one frame. At most seven crossing conditions remain on \(P\otimes B\),
+contrary to injectivity there. If a fully split frame coexists with a
+two-split frame, then \(r_A,r_B\le2\) and \(c\le11\). The graph test
+excludes this and the all-split case. This exhausts the singular branch.
+Lemmas~\ref{lem:fixed-stars} and~\ref{lem:fixed-plane} finish the proof.
+\end{proof}
+
+\section{Crossing rank and independent means}\label{sec:fixed-rank}
+
+Put \(Y=\operatorname{im}L_X\), so \(\dim Y=c\), and set
+\[
+ \mu(a,d)=L_X(ad^\top),\qquad f_a=\mu(a,\cdot),\qquad
+ Y_a=\operatorname{im}f_a,\qquad Z_d=\mu(A,d).
+\]
+Each coordinate of \(\mu\) is \(a^\top C_i d\), where the crossing row
+of a measured plane with axes \(u,v\) is \(C_i=u_Av_B^\top-v_Au_B^\top\).
+In particular \(\operatorname{rank} C_i\le2\). Applying (S) to the
+difference of two product matrices gives
+\begin{equation}\label{eq:fixed-match}
+ \mu(a,u)=\mu(x,w)\quad\Longrightarrow\quad
+ \|a\|^2\|u\|^2=\|x\|^2\|w\|^2 .
+\end{equation}
+Each slice with a nonzero fixed argument is injective by comparison with
+zero. When \(a\perp x\) and \(\|a\|=1\), the same match implies \(u\perp w\)
+by applying \eqref{eq:fixed-match} also to \(\mu(a,u+w)=\mu(x+a,w)\).
+
+\subsection{A Gram determinant on three axes per side}
+
+For comparison, every two-dimensional real space of skew matrices of
+size six contains a nonzero singular matrix by Friedland and
+Krattenthaler~\cite[Corollary~5.4]{FK}. We need to control where the
+local and crossing parts lie. The following argument uses the individual
+measurement rows on three axes per side.
+
+\begin{lemma}\label{lem:fixed-gram}
+For any three-spaces \(P\subset A,\ Q\subset B\), the restriction of
+\(L_X\) to \(P\otimes Q\) has rank at least five. Consequently \(c\ge6\).
+\end{lemma}
+
+\begin{proof}
+Let \(F\) denote \(\mu\) restricted to \(P\times Q\) and \(D\) the span
+of its values. Suppose \(\dim D\le4\). Choose a coordinate \(\ell\)
+nonzero on \(D\). The bilinear form \(\ell F\) has rank at most two,
+so choose unit left and right null vectors \(a,b\). The image \(F(a,Q)\)
+is exactly \(D\cap\ker\ell\) since it has dimension three.
+
+For \(x\in P\cap a^\perp\) choose \(0\ne w\in Q\cap b^\perp\) satisfying
+\(\ell F(x,w)=0\), possible by dimension. Write
+\(F(a,y)=F(x,b)\) and \(F(a,u)=F(x,w)\). Applying the norm and orthogonality
+identities to these matches and their sum gives the Gram matrix of
+\(b,w,y,u\), with \(d=\|w\|^2,\ r=\|x\|^2,\ k=\langle b,u\rangle\),
+\[
+ \begin{pmatrix}
+  1&0&0&k\\ 0&d&-k&0\\ 0&-k&r&0\\ k&0&0&rd
+ \end{pmatrix}.
+\]
+Its determinant \((rd-k^2)^2\) vanishes since the vectors lie in \(Q\).
+Hence \(u=kb,\ dy=-kw\), and
+\(dF(x,y)=-kF(x,w)=-k^2F(a,b)\). For every \(e=x+ta\) this gives
+\[
+ F(e,tb-y)=\|e\|^2 F(a,b).
+\]
+Choosing \(e\) as a unit left null vector separately for each coordinate
+makes every coordinate of \(F(a,b)\) zero, a contradiction.
+
+Finally, choose any nonzero crossing row \(u_Av_B^\top-v_Au_B^\top\).
+Take three-spaces perpendicular to \(u_A,u_B\) on their respective sides.
+The restricted image lies in a proper hyperplane of \(Y\) and still has
+dimension at least five.
+\end{proof}
+
+\subsection{The crossing tangent}
+
+For \(a,d\ne0\), the seven-dimensional space
+\(\mathcal T_{a,d}=a\otimes B+A\otimes d\) is the tangent space of the
+rank-one matrices at \(ad^\top\). By Lemma~\ref{lem:fixed-stars} its hidden
+subspace is nonzero. Thus \(\dim(Y_a+Z_d)\le6\). For fixed \(a\ne0\)
+consider the linear family
+\[
+ Q_a(d)\colon A/\mathbb R a\longrightarrow Y/Y_a,\qquad
+ \bar x\longmapsto \mu(x,d)\bmod Y_a .
+\]
+Its ranks are at most two and its images jointly span \(Y/Y_a\).
+
+\begin{proposition}\label{prop:fixed-independent}
+For every \(a\ne0\), the tangent image \(Y_a+Z_d\) has dimension six
+for a dense open set of \(d\). The twelve means are linearly independent
+on \(\Lambda^2 V\).
+\end{proposition}
+
+\begin{proof}
+There is no three-space \(P\) on which all nonzero arguments \(x\) have
+the same slice image \(Y_x\). Indeed a coordinate active on this common
+image has a nonzero left null vector in \(P\), since its rank is at most two.
+
+A linear family of maps of rank at most one has a common image line or
+a common kernel hyperplane. To see this, two maps with independent image
+lines must have proportional input covectors, by taking their sum. Every
+other nonzero map has image independent of at least one of those lines.
+If all \(Q_a(d)\) had rank at most one, the common image case would
+contradict \(c-4\ge2\). A common kernel plane would lift to a three-space
+of \(x\) with \(Y_x\subseteq Y_a\), hence equality for \(x\ne0\).
+Therefore some \(Q_a(d)\) has rank two. A nonzero minor gives the asserted
+dense open set since \(\dim Y_a=4\).
+
+For such a pair \(a,d\), the two local stars contribute three independent
+dimensions each modulo the six-dimensional tangent image. Any dependence
+would give a hidden member of \(\operatorname{span}(a,d)\wedge V\) with
+nonzero local part, contrary to Lemma~\ref{lem:fixed-stars}.
+\end{proof}
+
+\section{The crossing image has dimension six}\label{sec:fixed-six}
+
+We first exclude a symmetry that would force a linear dependence between
+two frames. This obstruction will also be used after the rank calculation.
+
+\begin{lemma}[Common complex structures]\label{lem:fixed-turn}
+There are no orthogonal complex structures \(R\) on \(A\) and \(J\) on
+\(B\) such that \(f_{Rx}=f_xJ\) for every \(x\in A\).
+\end{lemma}
+
+\begin{proof}
+The equality would give \(R C_i=-C_i J\) on every measured row. By scalar
+compression a plane with both projections nonzero has orthonormal axes
+\(r a_j+s b_j\), \(j=1,2\), for orthonormal pairs on the two sides and
+\(rs\ne0\). Its crossing row is proportional to \(a_1b_2^\top-a_2b_1^\top\).
+The intertwining relation preserves the two projected planes under \(R,J\)
+respectively. If \(Ra_1=\sigma a_2\), it gives \(Jb_1=-\sigma b_2\).
+Thus \(R\oplus(-J)\) preserves the measured plane.
+
+In a frame containing such a plane there is room for at most one purely
+local plane per side. These local planes are invariant too, since they
+are precisely the nonzero intersections of the orthogonal complement of
+the mixed planes with the two sides. The common skew map \(R\oplus(-J)\)
+is therefore a signed sum of that frame's four measured bivectors.
+There must be at least two frames with mixed planes since \(c>4\).
+Their two expressions contradict Proposition~\ref{prop:fixed-independent}.
+\end{proof}
+
+\subsection{Three alternatives for the quotient}
+
+Suppose for contradiction that \(c\ge7\). We use the upper-rank-two
+classification of matrix spaces. The alternating case is the classical
+primitive case of Atkinson~\cite[Theorem~B, p.~310, and Section~4, p.~313]{Atkinson}.
+We give a direct proof in our quotient coordinates so that the reductions
+to smaller spaces are explicit.
+
+\begin{lemma}\label{lem:fixed-pencil}
+For each \(a\ne0\), at least one of the following holds.
+\begin{enumerate}
+\item A two-plane through \(a\) has \(Y_x=Y_a\) for all its nonzero \(x\).
+\item A hyperplane \(P\subset A\) through \(a\) satisfies
+\(\dim\operatorname{span}\mu(P,B)\le5\).
+\item In linear coordinates identifying \(A/\mathbb R a\) and \(Y/Y_a\)
+with \(\mathbb R^3\), there is a linear surjection \(N\colon B\to\mathbb R^3\)
+such that \(Q_a(d)\bar x=\bar x\times Nd\).
+\end{enumerate}
+The coordinates in the third alternative need not be isometric.
+\end{lemma}
+
+\begin{proof}
+By Proposition~\ref{prop:fixed-independent} we may choose a basis in the
+source and target coordinates so that the three columns \(X(d),Y'(d),Z(d)\)
+of \(Q_a(d)\) at some \(d_*\) are \(e_1,e_2,0\). If \(Z\) vanishes
+identically, the third basis direction lifts with \(a\) to a plane as
+in the first alternative, by slice injectivity.
+
+If the map \(d\mapsto Z(d)\) has rank one, quotient the target further
+by its image. The two remaining columns are pointwise dependent where
+\(Z(d)\ne0\), and hence everywhere by continuity. Their joint span has
+dimension at least two since \(c-4\ge3\). The rank-one argument in
+Proposition~\ref{prop:fixed-independent} gives a fixed nontrivial linear
+combination of the two columns vanishing in the further quotient.
+The corresponding direction and the third basis direction lift with \(a\)
+to a hyperplane whose image modulo \(Y_a\) has dimension at most one.
+
+Otherwise project off the first two target coordinates by \(\pi\).
+The coefficients of degrees one and two in the identity
+\[
+ X(d_*+td)\wedge Y'(d_*+td)\wedge Z(d_*+td)=0
+\]
+give \(\pi Z=0\) and then \(p\,\pi X+q\,\pi Y'=0\), where \(Z=(p,q,0)\).
+The linear forms \(p,q\) are independent. Restricting to their respective
+kernels and then substituting back gives
+\(\pi X=-q w,\ \pi Y'=p w\) for a fixed vector \(w\).
+Joint spanning forces \(w\ne0\) and the target has dimension three.
+In these coordinates the matrix is
+\[
+ \begin{pmatrix}
+  A_1&B_1&p\\ C_1&D_1&q\\ -q&p&0
+ \end{pmatrix}.
+\]
+The determinant condition \(C_1p^2+(D_1-A_1)pq-B_1q^2=0\) gives
+\(C_1=\alpha q,\ B_1=\beta p\) by setting \(q=0\) and \(p=0\)
+respectively. Hence \(h=D_1+\alpha p=A_1+\beta q\). Subtract \(\beta\)
+times row three from row one and add \(\alpha\) times row three to row two.
+Taking the negative of the new second row, the new first row and the
+negative of the third row, in that order, gives \(v\mapsto v\times(p,q,-h)\).
+Since \(p(d_*)=q(d_*)=0\) and \(h(d_*)=1\), the parameter map is onto.
+\end{proof}
+
+\subsection{Excluding the alternating case}
+
+There is at most one hyperplane of the second type. Two distinct ones
+would span \(A\) and their images share a four-dimensional slice,
+giving \(c\le5+5-4=6\). Call this hyperplane exceptional if it exists.
+
+\begin{lemma}\label{lem:fixed-alt}
+Every nonzero \(a\) outside the exceptional hyperplane belongs to a
+two-plane of the first type.
+\end{lemma}
+
+\begin{proof}
+Suppose the third alternative holds at such an \(a\), normalized to unit
+length. Then no plane of the first type exists anywhere. On one containing
+\(a\), a nonzero quotient direction would be annihilated for every \(d\).
+On one missing \(a\), independent generators give independent quotient
+directions. Their slice images modulo \(Y_a\) are the distinct planes
+perpendicular to these directions in the chosen coordinates.
+
+Choose a unit \(d_0\in\ker N\). For any unit \(v\perp a\) in \(A\), set
+\(E_v=N^{-1}(\mathbb R\bar v)\), a plane containing \(d_0\). On this plane
+define \(U\colon E_v\to B\) by
+\(\mu(v,d)=\mu(a,Ud)\). The quotient formula and injectivity of \(f_a\)
+give existence, uniqueness and linearity. The match identities give
+\(\|Ud\|=\|d\|\) and \(\langle d,Ud\rangle=0\).
+
+Choose \(t\) so that \(p=ta+v\) avoids the exceptional hyperplane.
+At \(p\) only the third alternative remains. Taking a nonzero vector \(d'\)
+in the kernel of its parameter map gives \(Z_{d'}\subseteq Y_p\), hence
+equality by dimension. In the coordinates at \(a\), every
+\(\bar x\times Nd'\) thus belongs to \(\bar v^\perp\). It follows that
+\(Nd'\) is proportional to \(\bar v\), so \(d'\in E_v\).
+Also \(\mu(a,d')=\mu(p,e)\) for some \(e\ne0\). Reduction modulo \(Y_a\)
+gives \(e\in E_v\) and injectivity gives \(d'=te+Ue\). Thus \(Ue\in E_v\).
+After normalizing \(e\), the pair \(e,Ue\) is an orthonormal basis of
+\(E_v\). Polarizing the orthogonality identity gives
+\(\langle U(Ue),e\rangle=-1\). Isometry implies \(U^2e=-e\), so \(U\)
+preserves \(E_v\) and squares to \(-I\) there.
+
+For each coordinate \(i\) choose a unit \(v\in A\cap a^\perp\) with
+\(C_i^\top v=0\), possible since \(\operatorname{rank} C_i\le2\). For
+the corresponding \(U\), evaluate
+\(\mu(v,Ud_0)=-\mu(a,d_0)\) on that coordinate. Every coordinate of
+the same vector \(\mu(a,d_0)\) vanishes, contrary to injectivity.
+\end{proof}
+
+\subsection{Three planes with constant slice images}
+
+\begin{proposition}\label{prop:fixed-six}
+The crossing image \(Y\) has dimension exactly six.
+\end{proposition}
+
+\begin{proof}
+Continue to assume \(c\ge7\). Two distinct planes of the first type are
+complementary. A common nonzero argument would give a three-space with
+constant slice image, excluded in Proposition~\ref{prop:fixed-independent}.
+Choose a nonzero vector outside the exceptional hyperplane, if present,
+and outside all previously chosen planes. Take a plane of the first type
+through this vector by Lemma~\ref{lem:fixed-alt}. Repeating this three
+times gives distinct planes \(P,Q,U\), since finitely many proper subspaces
+cannot cover \(A\).
+
+For an orthonormal basis \(p,q\) of \(U\), write \(p=x+y,\ q=u+v\)
+in \(P\oplus Q\). Both projections of \(U\) onto the summands are bijective,
+so \(x,u\) and \(y,v\) are bases of their respective planes. There is a
+unique linear \(J\) with \(f_q=f_p J\). The match identities give
+\(\|Jd\|=\|d\|\) and \(d\perp Jd\), making \(J\) orthogonal and skew.
+Define \(D\) by
+\[
+ f_xD=f_u-f_xJ=f_yJ-f_v .
+\]
+The map exists since \(Y_u=Y_x\), and the second equality follows from
+\(f_q=f_pJ\). The slice images \(Y_x,Y_y\) span \(Y\) since they contain
+all slices on \(P,Q\) respectively. Their intersection has dimension
+\(8-c\le1\), so \(\operatorname{rank}D\le1\).
+
+Apply \eqref{eq:fixed-match} to
+\(f_u(d)=f_x(Dd+Jd)\) and \(f_{u+x}(d)=f_x(Dd+Jd+d)\).
+Subtracting gives
+\[
+ \|x\|^2\langle d,Dd\rangle=\langle x,u\rangle\|d\|^2 .
+\]
+A nonzero kernel vector forces \(x\perp u\). Therefore \(D\) is skew
+and, having rank at most one, vanishes. Now \(f_u=f_xJ,\ f_v=f_yJ\).
+Define \(R\) by \(Rx=u,\ Ru=-x,\ Ry=v,\ Rv=-y\).
+Since \(J^2=-I\), we have \(f_{Rz}=f_zJ\) for all \(z\). Equation
+\eqref{eq:fixed-match} gives \(\|Rz\|=\|z\|\), even though the summands
+were only assumed complementary. This contradicts Lemma~\ref{lem:fixed-turn}.
+Lemma~\ref{lem:fixed-gram} supplies the opposite bound.
+\end{proof}
+
+\subsection{The local preimages of the crossing image}
+
+Write \(W_A=L_A^{-1}(Y),\ W_B=L_B^{-1}(Y)\) and let
+\(\mathcal C=(\ker L_X)^\perp\) be the span of the crossing rows.
+Equivalently \(\mathcal C\) is the image of \(Y^*\) under the dual of
+\(L_X\) with codomain restricted to \(Y\).
+
+\begin{corollary}\label{cor:fixed-tangent}
+For every fixed \(a\ne0\) and a dense open set of \(d\ne0\),
+\[
+ L_A(a\wedge A)\oplus L_B(d\wedge B)\oplus Y=\mathbb R^{12}.
+\]
+The hidden subspace of \(\operatorname{span}(a,d)\wedge V\) is then
+a line generated by \(a\otimes u+v\otimes d\) with \(u\perp d,\ v\perp a\)
+and \(u,v\ne0\). Each of \(W_A,W_B\) has dimension at most three and
+meets every local star on its side trivially. The space \(\mathcal C\)
+contains at most one line of rank-one matrices.
+\end{corollary}
+
+\begin{proof}
+The tangent image of Proposition~\ref{prop:fixed-independent} now fills
+\(Y\), giving the direct sum and a one-dimensional kernel on
+\(\mathcal T_{a,d}\). Lemma~\ref{lem:fixed-stars} gives the generator
+after normalizing the axes. Applying the direct sum for each fixed
+\(a\), and symmetrically for each fixed \(d\), gives the assertions about
+the local stars and the dimension bounds. If two rank-one rows in
+\(\mathcal C\) were independent, both would vanish on a three-by-three
+restriction obtained by removing the left factor of one and the right
+factor of the other. The restricted rank would be at most four, contrary
+to Lemma~\ref{lem:fixed-gram}.
+\end{proof}
+
+The remaining question is how the spaces \(W_A,W_B\) sit in the two
+Hodge decompositions. The hidden tangent line gives a way to test their
+chiral components by tilting one of its axes.
+
+\section{The local Hodge halves}
+\label{sec:local-hodge-halves}
+
+Continue to assume (S). We have twelve independent means and a
+six-dimensional crossing image \(Y\). The local forms whose readings
+can be reproduced by a crossing block constitute the spaces
+\[
+ W_A=L_A^{-1}(Y),\qquad W_B=L_B^{-1}(Y).
+\]
+We will show that each space is an entire eigenspace of its local
+Hodge star. The key point is that a finite list of fixed rotations
+cannot account for all the tangent directions.
+
+\subsection{Avoiding finitely many quarter turns}
+
+Write \(Y_x=\mu(x,B)\) and \(Z_d=\mu(A,d)\). For \(x\ne0\) and
+\(d\ne0\) with \(\dim(Y_x+Z_d)=6\), define
+\[
+ \ell(x,d)=\{v\in x^\perp:\ \mu(v,d)\in Y_x\}.
+\]
+This is a line. Indeed, \(w\mapsto\mu(w,d)\bmod Y_x\) on \(A\)
+has rank two, since \(\dim Y_x=4\). Its kernel contains \(x\).
+We call an orthogonal map \(R\) with \(R^2=-I\) a quarter turn.
+Such a map is skew.
+
+\begin{lemma}\label{lem:finite-turns}
+For any finite set of quarter turns on \(A\), there exist nonzero
+\(x\in A\) and \(d\in B\) with \(\dim(Y_x+Z_d)=6\) such that
+\(\ell(x,d)\ne\mathbb R Rx\) for every turn \(R\) in the set.
+\end{lemma}
+
+\begin{proof}
+Fix one turn \(R\). Suppose first that
+\(\mu(Rx,d)\in Y_x\) for every \(x,d\).
+For reading \(i\), let \(T_i\colon A\to B^*\) be given by
+\((T_i x)(d)=\mu_i(x,d)\). Each \(T_i\) has rank at most two,
+since the reading comes from a simple blade. Also \(\ker T_i\)
+is \(R\)-invariant. Indeed, if \(T_i x=0\), the \(i\)-th coordinate
+vanishes on \(Y_x\) and hence on \(Y_{Rx}\).
+
+Choose a unit \(a\) outside the kernels of all nonzero \(T_i\).
+The assumed containment and injectivity of \(\mu(a,\cdot)\) give
+a unique linear map \(J\colon B\to B\) satisfying
+\[
+ \mu(Ra,d)=\mu(a,Jd).
+\]
+Matching these products and then matching
+\(\mu(a+Ra,d)=\mu(a,d+Jd)\) gives
+\(\|Jd\|=\|d\|\) and \(\langle d,Jd\rangle=0\) by (S).
+Thus \(J\) is a quarter turn.
+
+For each nonzero \(T_i\), the vectors \(T_i a,T_i Ra\) are independent.
+Otherwise \(Ra-\lambda a\in\ker T_i\) for some real \(\lambda\).
+Applying \(R\) gives \(-a-\lambda Ra\in\ker T_i\), contrary to
+\(T_i a\ne0\). Consequently \(a,Ra\) span \(A\) modulo \(\ker T_i\).
+The identity \(T_i(Rx)=(T_i x)\circ J\) holds at \(a\), at \(Ra\)
+by the two square identities, and on \(\ker T_i\) by invariance.
+It follows that
+\[
+ \mu(Rx,d)=\mu(x,Jd)\qquad\text{for all }x,d.
+\]
+This contradicts the common-turn obstruction of the preceding
+section. That obstruction applies here since the means are
+independent, the measured planes have scalar compression, and
+\(\dim Y=6>4\).
+
+For each proposed \(R\) there is therefore a pair at which
+\(\mu(Rx,d)\notin Y_x\). Fix a basis \(b_1,\ldots,b_4\) of \(B\).
+Some five-row minor of the matrix with columns
+\[
+ \mu(x,b_1),\ldots,\mu(x,b_4),\mu(Rx,d)
+\]
+is a nonzero polynomial in \(x,d\). Choose one such minor for
+each \(R\). A matrix for the map
+\((u,w)\mapsto\mu(x,u)+\mu(w,d)\) also has a six-row,
+six-column minor that is a nonzero polynomial, by the tangent
+rank calculation. The product of the chosen minors is a nonzero
+real polynomial and is nonzero at some pair. At that pair the
+tangent has rank six, both inputs are nonzero, and no proposed
+\(Rx\) belongs to \(\ell(x,d)\).
+\end{proof}
+
+\subsection{Tilting the split plane}
+
+Fix orientations on \(A\) and \(B\). For \(s\in\{1,-1\}\) put
+\[
+ \mathcal H_s(A)=\{U\in\Lambda^2 A:\ *_A U=sU\},
+\]
+and define \(\mathcal H_s(B)\) in the same way. Both eigenspaces on
+each side have dimension three. In an oriented orthonormal basis a
+skew form has normal form \(\alpha e_1\wedge e_2+\beta e_3\wedge e_4\).
+Its two squared scales coincide exactly when
+\(\beta=\pm\alpha\). Thus every nonzero member of either half is
+invertible and can be rescaled to a quarter turn.
+
+\begin{proposition}\label{prop:forced-local-halves}
+There are signs \(s,r\in\{1,-1\}\) such that
+\[
+ W_A=\mathcal H_s(A),\qquad W_B=\mathcal H_r(B).
+\]
+\end{proposition}
+
+\begin{proof}
+Suppose that neither half of \(\Lambda^2 A\) is contained
+in \(W_A\). For each sign \(s\) choose a nonzero element of
+\(\mathcal H_s(A)\) perpendicular to
+\(W_A\cap\mathcal H_s(A)\), and rescale its skew matrix to a
+quarter turn \(R_s\). These two choices are fixed. Take \(x,d\)
+as in Lemma~\ref{lem:finite-turns} for this pair of turns and
+fix \(0\ne v\in\ell(x,d)\).
+
+For any \(b\perp x\) in \(A\) and any \(t\ne0\), consider
+\[
+ H=(x,0)\wedge(z,u)+(tb,d)\wedge(w,h),
+ \qquad z,w\in A,\quad u,h\in B.
+\]
+The twelve equations \(L(H)=0\) and the three conditions
+\(z,w\perp x\), \(h\perp d\) leave a nonzero solution among the
+sixteen scalar unknowns. Its crossing block is
+\[
+ X=xu^\top+tbh^\top-wd^\top.
+\]
+If \(X=0\), then \(w^\top Xd=-\|w\|^2\|d\|^2\) gives \(w=0\).
+The remaining local sum \(x\wedge z+d\wedge h\) is hidden.
+Injectivity on the sum of the two local stars gives \(z=h=0\),
+and \(X=0\) then gives \(u=0\). This contradicts the choice of
+solution.
+
+The support of \(H\) projects into
+\(\operatorname{span}\{u,d,h\}\) on \(B\). Since \(X\ne0\) and
+\(\operatorname{rank}H\le4\), Lemma~\ref{lem:fixed-support} forces
+\(H_B=d\wedge h=0\), hence \(h=0\).
+The one-zero-block conclusion gives
+\(H_A=x\wedge z+t b\wedge w\in\mathcal H_s(A)\) for some sign,
+allowing either sign when \(H_A=0\). The Hodge star interchanges
+\(x\wedge A\) and \(\Lambda^2 x^\perp\). Since \(b,w\perp x\),
+the second component determines the first, giving
+\[
+ H_A=t C_s(b,w),\qquad
+ C_s(b,w)=b\wedge w+s *_A(b\wedge w).
+\]
+As \(L_A H_A=-L_X X\in Y\) and \(t\ne0\), the completion
+\(C_s(b,w)\) belongs to \(W_A\cap\mathcal H_s(A)\). With the
+bivector inner product,
+\(\langle R_s,C_s(b,w)\rangle_{\wedge}=2\langle b,R_s w\rangle\).
+
+For each \(t\ne0\) there is consequently a sign \(s\) for which a
+nonzero pair \((u,w)\) satisfies
+\[
+ \begin{aligned}
+ \mu(x,u)-\mu(w,d)+tL_A C_s(b,w)&=0,\\
+ \langle x,w\rangle=\langle b,R_s w\rangle&=0.
+ \end{aligned}
+\]
+If both systems were injective at zero, a nonzero maximal minor
+of each would remain nonzero for all sufficiently small \(t\).
+Thus for some sign there is a nonzero solution at zero.
+It has \(w\ne0\) by injectivity of \(\mu(x,\cdot)\), so \(w\)
+spans \(\ell(x,d)\). We conclude that for every \(b\in x^\perp\)
+at least one of \(\langle b,R_+v\rangle,\langle b,R_-v\rangle\)
+vanishes, where the subscripts denote the two signs.
+
+Two proper linear subspaces cannot cover \(x^\perp\).
+For this fixed tangent, one sign therefore works for every \(b\).
+It gives \(R_s v\in\mathbb R x\), hence
+\(\ell(x,d)=\mathbb R R_s x\), contradicting the choice of \(x,d\).
+This proves containment of one whole half in \(W_A\).
+The local star through \(x\) meets \(W_A\) trivially by the
+rank-six tangent calculation. It has dimension three in the
+six-dimensional blade space, so containment is equality.
+Exchanging the parties replaces \(X\) by \(-X^\top\) and preserves
+(S), giving the result for \(W_B\) as well.
+\end{proof}
+
+The signs are relative to the chosen orientations. Reversing the
+orientation of one side negates its Hodge star and changes just that
+sign. There is no restriction here on the relative signs.
+
+\subsection{Projection lengths and local kernels}
+
+\begin{corollary}\label{cor:genuine-projections}
+For an individual measured pair let \(c,s\) denote its two projection lengths. Every ordered measured pair has the form
+\[
+ (c a_1,s b_1),\quad (c a_2,s b_2),\qquad
+ c,s>0,\qquad c^2+s^2=1,
+\]
+where each projected pair \(a_1,a_2\) and \(b_1,b_2\) is orthonormal
+on its own side. The lengths may vary from plane to plane.
+\end{corollary}
+
+\begin{proof}
+A nonzero simple local blade has nonzero projection onto both Hodge
+halves, since every nonzero bivector in a single Hodge half has rank
+four. A plane contained in \(A\) would give a reading vanishing on
+the crossing image \(Y\), yet nonzero on \(L_A(W_A)\subseteq Y\)
+by Proposition~\ref{prop:forced-local-halves}. The same argument
+excludes a plane contained in \(B\). By regularity,
+Lemmas~\ref{lem:fixed-plane} and~\ref{lem:fixed-stars}
+exclude measured split planes and give scalar compression
+for every remaining plane. On the measured orthonormal pair the two
+projection Gram matrices are therefore \(c^2 I_2\) and \(s^2 I_2\).
+Their sum is \(I_2\), and neither vanishes. Normalizing each projected
+pair proves the assertion.
+\end{proof}
+
+Put \(K_A=\ker L_A\) and \(S_A=L_A(W_A)=Y\cap\operatorname{im}L_A\).
+Define \(K_B,S_B\) analogously.
+
+\begin{proposition}\label{prop:local-quotient-dimensions}
+For every \(x\ne0\) in \(A\), the map
+\(d\mapsto\mu(x,d)\bmod S_A\) is injective. Moreover, with
+\(j=\dim K_A\),
+\[
+ j\in\{1,2\},\qquad
+ \dim S_A=3-j,\qquad \dim(Y/S_A)=3+j.
+\]
+The corresponding conclusions hold on exchanging the two sides.
+\end{proposition}
+
+\begin{proof}
+Suppose \(L_A U=\mu(x,d)\). Then \(U\in W_A\). If \(U=0\),
+product injectivity gives \(d=0\). Otherwise \(*_A U\) is invertible,
+so there exists \(z\in A\) with
+\(\langle *_A U,x\wedge z\rangle\ne0\). Rescale \(z\) so that
+\[
+ 2\langle *_A U,x\wedge z\rangle=\langle *_A U,U\rangle.
+\]
+Then \(F=U-x\wedge z\) satisfies \(F\wedge F=0\), making it simple
+or zero in four dimensions. Regard \(F\) as a local form on \(V\).
+The sum
+\[
+ (x,0)\wedge(z,-d)+F
+\]
+is hidden. Its second term is local, so the crossing-energy identity
+in (S) gives \(\|x\|^2\|d\|^2=0\). This proves injectivity after
+passing to the quotient.
+
+The four-space \(Y_x\) thus meets \(S_A\) trivially inside the
+six-space \(Y\), giving \(\dim S_A\le2\).
+By Corollary~\ref{cor:genuine-projections}, each measured pair
+projects to a nonzero simple blade on \(A\). Its pairing with
+the half \(W_A\) is nonzero for some element of that half, so
+\(\dim S_A\ge1\). Since \(K_A\subseteq W_A\), rank-nullity on
+\(W_A\) gives \(j+\dim S_A=3\). The dimension formulas follow.
+The same proof applies on \(B\).
+\end{proof}
+
+\section{Two decompositions of one hidden form}\label{sec:quotient}
+
+We now construct a linear combination of the readings with values in
+\(B\). On a crossing product it will preserve the product of the two
+lengths. The difficulty is that the local readings may occupy either
+one or two dimensions of \(Y\).
+
+Fix a unit vector \(e\in A\). Write \(D=e^\perp\subset A\) and
+\(S_A=L_A(W_A)\). We have \(j=\dim K_A\in\{1,2\}\) and
+\(\dim(Y/S_A)=3+j\). Since \(\mu(e,B)\cap S_A=0\), the quotient
+contains an isomorphic copy of \(B\). Choose linear maps
+\(J:\mathbb R^{12}\to B\), \(N:\mathbb R^{12}\to\mathbb R\)
+annihilating \(S_A\) such that
+\begin{align}
+ J\mu(e,d)&=d,\qquad N\mu(e,d)=0,\label{eq:coordinates}\\
+ R\in Y,\ NR=0&\quad\Longrightarrow\quad R-\mu(e,JR)\in S_A.\label{eq:resid}
+\end{align}
+In dimension four take \(N=0\). In dimension five use the additional
+coordinate for \(N\), extending both maps arbitrarily outside \(Y\).
+For \(v\in D,\ d\in B\) put
+\[
+ U(v,d)=J\mu(v,d),\qquad n(v,d)=N\mu(v,d).
+\]
+
+\begin{lemma}\label{lem:plane-tests}
+Whenever \(n(v,d)=0\), one has
+\[
+ U(v,d)\cdot d=0,\qquad
+ \|U(v,d)\|^2=\|v\|^2\|d\|^2 .
+\]
+\end{lemma}
+
+\begin{proof}
+Write \(u=U(v,d)\). By~\eqref{eq:resid} there is a local bivector \(z\in W_A\) with \(L_A z=\mu(v,d)-\mu(e,u)\).
+Identify \(\Lambda^2 A\) with \(D\oplus D\) by writing a form as
+\(e\wedge z_1+*_D z_2\), using the three-dimensional Hodge star.
+On a local Hodge half the second coordinate determines the first.
+Thus the second coordinates of \(K_A\) span a \(j\)-space \(H\subset D\).
+
+Suppose \(v\not\perp H\). Pick \(k\in K_A\) with
+\(v\cdot k_2\ne0\). Replacing \(z\) by
+\(w=z-((v\cdot z_2)/(v\cdot k_2))k\) leaves the reading unchanged
+and gives \(w_2\perp v\). Since \(b\mapsto v\times b\) has image
+\(v^\perp\) in \(D\), write \(w=e\wedge a+v\wedge b\).
+The same hidden form then has the two splittings
+\begin{align*}
+ &(e,0)\wedge(a,u)+(v,0)\wedge(b,-d)\\
+ &\hspace{15pt}=(e+v,0)\wedge(a,u)+(v,0)\wedge(b-a,-d-u).
+\end{align*}
+Indeed, the local reading is \(L_A w\) and the crossing reading is
+\(\mu(e,u)-\mu(v,d)\). Applying the first equality of (S) to both gives
+\[
+ \|u\|^2=\|v\|^2\|d\|^2,\qquad
+ (1+\|v\|^2)\|u\|^2=\|v\|^2\|u+d\|^2.
+\]
+Substitution yields \(u\cdot d=0\).
+
+For fixed \(d\), the kernel of \(n(\cdot,d)\) contains some
+\(h\not\perp H\). Indeed, when \(j=1\) the functional is zero, and
+when \(j=2\) its kernel has dimension at least two whereas \(H^\perp\)
+is a line in \(D\). If \(v\perp H\) and \(n(v,d)=0\), both conclusions
+hold at \(h,v+h,v-h\). Their defects are linear and quadratic in \(v\),
+respectively. Adding the identities at \(v+h,v-h\) and using the one
+at \(h\) gives both at \(v\).
+\end{proof}
+
+\subsection{One correction for every direction}
+
+\begin{proposition}\label{prop:composition}
+There is a linear map \(T:\mathbb R^{12}\to B\) vanishing on \(S_A\)
+such that
+\[
+ T\mu(e,d)=d,\qquad
+ \|T\mu(x,d)\|^2=\|x\|^2\|d\|^2\quad(x\in A,\ d\in B).
+\]
+\end{proposition}
+
+\begin{proof}
+Put \(q(v,d)=U(v,d)\cdot d\). We claim that
+\(q(v,d)=n(v,d)\ell(d)\) for a single linear functional \(\ell\)
+on \(B\). If \(n=0\) take \(\ell=0\). Otherwise choose \(a,h\)
+with \(n(a,h)=1\). Apply Lemma~\ref{lem:plane-tests} at
+\((a,d-n(a,d)h)\) and expand to obtain
+\[
+ q(a,d)=n(a,d)\ell(d),\qquad
+ \ell(d)=U(a,d)\cdot h+U(a,h)\cdot d-n(a,d)q(a,h).
+\]
+Substituting \(n(a,d)v-n(v,d)a\) for the first variable now gives
+the claim whenever \(n(a,d)\ne0\). Polynomial continuity in \(d\)
+gives it everywhere.
+
+Represent \(\ell(d)=p\cdot d\) and put \(T=J-pN\).
+The operator \(C_v:d\mapsto T\mu(v,d)\) satisfies \(C_vd\cdot d=0\)
+for every \(d\), so is skew by polarization. On the kernel of
+\(n(v,\cdot)\) it scales lengths by \(\|v\|\). This holds on all of
+\(B\). To see this, decompose a real skew operator in dimension four
+into two orthogonal invariant planes, on each of which it scales length
+by a constant. Each plane has a nonzero intersection with the kernel,
+so both constants equal \(\|v\|\). Finally write \(x=\alpha e+v\).
+Then \(T\mu(x,d)=\alpha d+C_vd\), an orthogonal sum, which proves
+the assertion.
+\end{proof}
+
+\subsection{A common space of crossing matrices}
+
+Identify a functional on \(Y\) with its crossing matrix \(M:B\to A\)
+by \(f(\mu(x,d))=\langle x,Md\rangle\). This correspondence is
+injective since the products span \(Y\). For \(a\in B\), use
+\(g_a(y)=a\cdot Ty\) and denote its matrix by \(M_a\).
+For \(d\ne0\), the map \(x\mapsto T\mu(x,d)\) is \(\|d\|\) times
+an orthogonal isomorphism from \(A\) to \(B\). Its adjoint
+\(a\mapsto M_a d\) has the same property. For \(d=0\) both maps
+vanish. Hence
+\[
+ \|M_ad\|=\|a\|\,\|d\|.
+\]
+The resulting matrices form a four-dimensional space of scaled
+isometries whose functionals annihilate \(S_A\).
+
+Exchange the parties. The crossing block becomes \(-X^\top\), so
+the reordered product has reading \(-\mu(x,d)\). Transposing the
+matrices and accounting for the minus sign yields a second
+four-dimensional space of scaled isometries in the original coordinates.
+Its functionals annihilate \(S_B\).
+
+Both spaces lie in the same six-dimensional matrix image of \(Y^*\).
+Their intersection has dimension at least two. Choose a common
+nonzero matrix and normalize it to an orthogonal map \(U_0:B\to A\).
+Left multiplication by \(U_0^\top\) puts the identity in both spaces.
+For any normalized member \(M\), polarization against the identity
+shows that \(M+M^\top\) is scalar. Thus \(M=\alpha I+K\), where
+\(K\) is skew and \(K^\top K\) is scalar. In orthogonal two-plane
+coordinates its rotation coefficients agree up to sign, so \(K\)
+belongs to one of the two Hodge halves. A linear subspace contained
+in the union of two subspaces lies in one of them. Dimension therefore
+makes each normalized space exactly the scalar line plus one full
+half. Different choices meet only in the scalar line, contradicting
+the dimension of the intersection.
+
+Undoing the normalization gives a common space \(\mathcal Q\). For
+each \(P\in\mathcal Q\) the two representing functionals agree on
+all of \(Y\) by injectivity. Thus the same functional annihilates
+both \(S_A\) and \(S_B\).
+
+\section{The quaternionic obstruction}\label{sec:quaternion-obstruction}
+
+Suppose that three fixed frames satisfy the split test (S).
+We use the following consequence of the preceding section. Recall that
+\[
+ Y=\operatorname{im}L_X,\qquad
+ W_D=L_D^{-1}(Y),\qquad S_D=L_D(W_D)\quad(D=A,B).
+\]
+There is a four-dimensional real space \(\mathcal Q\) of maps \(B\to A\)
+such that each \(P\in\mathcal Q\) satisfies \(P^\top P\in\mathbb R I\)
+and admits a linear functional \(f_P\) on \(Y\) with
+\[
+ f_P\bigl(\mu(a,d)\bigr)=\langle a,Pd\rangle
+ \quad(a\in A,\ d\in B),\qquad
+ f_P(S_A+S_B)=0.
+\]
+The simultaneous vanishing is essential. It allows us to realize a crossing
+test with both local blocks zero.
+
+\subsection{From crossing tests to the full measured rows}
+
+Let \(\mathcal L\) be the real span of the twelve measured blades in
+\(\Lambda^2 V\), with \(V=A\oplus B\). We use the skew operator
+\((u\wedge v)z=u\langle v,z\rangle-v\langle u,z\rangle\).
+The bivector inner product is half the Frobenius inner product on skew
+matrices. In particular,
+\[
+ \langle u\wedge v,x\wedge y\rangle_{\wedge}
+ =\langle x,(u\wedge v)y\rangle .
+\]
+Thus \(\mathcal L=(\ker L)^\perp\), with the sign fixed by the order of
+the axes in each measured pair.
+
+\begin{lemma}[Pure rows]\label{lem:quaternion-pure-rows}
+For every \(Z_A\in W_A^\perp\), \(Z_B\in W_B^\perp\) and \(P\in\mathcal Q\),
+\[
+ \begin{pmatrix} Z_A&P\\-P^\top&Z_B\end{pmatrix}\in\mathcal L .
+\]
+Here each perpendicular space is taken in the corresponding local
+bivector space.
+\end{lemma}
+
+\begin{proof}
+Recall that \(L\) has rank twelve, \(\dim Y=6\), and \(W_A,W_B\)
+are Hodge halves. Each local image modulo \(Y\) has dimension
+\(6-3=3\). Together these images span \(\mathbb R^{12}/Y\), so their
+sum is direct. For a hidden bivector
+\[
+ K=\begin{pmatrix}U_A&X\\-X^\top&U_B\end{pmatrix}\in\ker L
+\]
+we therefore have \(U_A\in W_A\), \(U_B\in W_B\) and
+\[
+ L_X(X)=-L_A(U_A)-L_B(U_B)\in S_A+S_B.
+\]
+Since \(\mu(a,d)=L_X(ad^\top)\) and rank-one matrices span, we have
+\(f_P(L_X(X))=\langle P,X\rangle_F\) for every \(X\).
+The pairing of the proposed row with \(K\) is consequently
+\[
+ \langle Z_A,U_A\rangle_{\wedge}
+ +\langle Z_B,U_B\rangle_{\wedge}
+ +f_P(L_X(X))=0.
+\]
+Both off-diagonal blocks contribute the same Frobenius pairing, cancelling
+the factor \(1/2\). This proves the inclusion.
+\end{proof}
+
+As above, use \(U_0^\top\) to identify \(A\) with \(B\), so that
+\(U_0^\top\mathcal Q\) is the scalar line plus one entire Hodge half.
+On \(\mathbb H\) use the real inner product
+\(\langle z,w\rangle=\operatorname{Re}(\bar z w)\), and write
+\(\ell_a z=az\), \(r_a z=za\). In the orthonormal basis \(1,i,j,k\),
+left and right multiplication by imaginary quaternions give the two
+Hodge halves, as one checks on \(i,j,k\). Quaternion conjugation
+interchanges the halves. Choosing the same coordinates on both copies
+of \(B\), and conjugating both if necessary, makes the crossing space
+precisely \(\{\ell_q:q\in\mathbb H\}\).
+
+An orientation reversal on either party interchanges its local Hodge
+halves. We label the cases by the \emph{measured} halves \(W_A^\perp\)
+and \(W_B^\perp\), complementary to \(W_A\) and \(W_B\), respectively. As
+\(\ell_q^\top=\ell_{\bar q}\), Lemma~\ref{lem:quaternion-pure-rows}
+gives, for one fixed choice \(\mathsf A,\mathsf B\in\{\ell,r\}\),
+\[
+ \mathcal T=
+ \left\{\begin{pmatrix}
+ \mathsf A_a&\ell_q\\ -\ell_{\bar q}&\mathsf B_b
+ \end{pmatrix}
+ : a,b\in\operatorname{Im}\mathbb H,\ q\in\mathbb H\right\}
+ \subseteq\mathcal L .
+\]
+The diagonal and crossing parameters vary independently. Thus
+\(\dim_{\mathbb R}\mathcal T=3+3+4=10\). We will exclude all four choices.
+
+\subsection{Two commuting maps in each frame}
+
+The orthogonal identifications preserve the order and inner products of
+the eight axes in each frame. By Corollary~\ref{cor:genuine-projections},
+each measured pair has the form
+\begin{equation}\label{eq:quaternion-pair}
+ u=(c\alpha,s\beta),\qquad v=(c\alpha',s\beta'),\qquad
+ c,s>0,\qquad c^2+s^2=1,
+\end{equation}
+where \((\alpha,\alpha')\) and \((\beta,\beta')\) are real orthonormal
+pairs in \(\mathbb H\). The lengths \(c,s\) may vary from plane to plane.
+
+\begin{lemma}\label{lem:quaternion-two-maps}
+Let \(\mathcal F\) be the span of the four blades of any one frame.
+Given a first axis \(x\) of a pair in that frame, there are independent
+commuting maps \(M,N\in\mathcal F\cap\mathcal T\) and a first axis \(y\)
+of another pair such that
+\[
+ Mx=0,\qquad My\ne0,\qquad Ny=0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The map \(\sum_j\lambda_j u_j\wedge v_j\) sends \(u_j\) to
+\(-\lambda_jv_j\) and \(v_j\) to \(\lambda_ju_j\). Hence the maps
+in \(\mathcal F\) commute and \(\dim\mathcal F=4\). Since
+\(\dim\mathcal L\le12\),
+\[
+ \dim(\mathcal F\cap\mathcal T)\ge 4+10-12=2 .
+\]
+Evaluation at \(x\) has rank at most one on this intersection, so some
+nonzero \(M\) kills \(x\). A nonzero coefficient of \(M\) supplies \(y\).
+Applying the same evaluation argument at \(y\) gives a nonzero \(N\)
+killing \(y\), necessarily independent of \(M\).
+\end{proof}
+
+\subsection{Both measured actions on the left}
+
+Suppose \(\mathsf A=\mathsf B=\ell\). Every member of \(\mathcal T\)
+is right quaternionic linear. Fix one frame and choose \(M,N,x,y\) as
+in Lemma~\ref{lem:quaternion-two-maps}. Their kernels are
+\(x\mathbb H\) and \(y\mathbb H\), respectively. Indeed, a right-linear
+map killing two independent quaternionic columns vanishes on
+\(\mathbb H^2\). The two kernel lines are complementary since \(My\ne0\).
+
+Every right-linear skew map \(T\) commuting with both \(M\) and \(N\)
+belongs to their real span. To see this, \(T\) and \(N\) preserve
+\(\ker M\), so \(Tx=xk_0\) and \(Nx=xh_0\) for imaginary quaternions
+\(k_0,h_0\), with \(h_0\ne0\). Here skewness gives, for instance,
+\(0=\langle x,Tx\rangle=\|x\|^2\operatorname{Re} k_0\).
+Commutation gives \(h_0k_0=k_0h_0\), so \(k_0\) is a real multiple
+of \(h_0\) by the cross product formula for imaginary quaternions.
+Thus \(T\) agrees with a real multiple of \(N\) on \(x\mathbb H\).
+On \(y\mathbb H\) it agrees with a real multiple of \(M\) by the same
+argument. This proves the assertion.
+
+Let \(R_e\) denote simultaneous right multiplication by \(e\) on both
+coordinates and put
+\[
+ \mathcal A(T)=T-\sum_{e\in\{i,j,k\}}R_e T R_e .
+\]
+This is a sum of four orthogonal conjugations. Conjugating again by
+\(R_i,R_j\) or \(R_k\) permutes the four terms, since signs cancel
+under conjugation. Thus \(\mathcal A(T)\) is right-linear and is skew
+when \(T\) is skew. On right-linear maps \(\mathcal A(T)=4T\).
+For \(T\in\mathcal F\), the maps \(M,N\) commute with \(T\) and with
+each \(R_e\). Hence \(\mathcal A(\mathcal F)\) lies in their
+two-dimensional real span. Summing over the three frames gives
+\(\dim\mathcal A(\mathcal L)\le6\), contrary to
+\(\mathcal A(\mathcal T)=\mathcal T\).
+
+\subsection{The mixed choices}
+
+We first consider \(\mathsf A=r\), allowing either choice for
+\(\mathsf B\). Choose \(M,N,x,y\) in one frame as above and let
+\(p,q\) be the crossing parameters of \(M,N\), respectively. Both
+coordinates of \(x\) are nonzero by~\eqref{eq:quaternion-pair}.
+If \(p=0\), the equation \(Mx=0\) forces both diagonal parameters
+of \(M\) to vanish. Thus \(p\ne0\).
+
+Write \(a_M,a_N\) for the first diagonal parameters. The upper-left
+block of \(MN=NM\) gives
+\[
+ (p\bar q-q\bar p)z=z(a_Na_M-a_Ma_N)\qquad(z\in\mathbb H).
+\]
+If a left multiplication equals a right multiplication, their
+coefficients coincide by evaluation at \(1\) and belong to the real
+center of \(\mathbb H\). Here \(p\bar q-q\bar p\) is imaginary, so
+it vanishes. It follows that \(q\bar p\) is real and \(q=tp\) for a
+real \(t\). Hence
+\[
+ D=N-tM=\operatorname{diag}(r_a,\mathsf B_b)
+\]
+is nonzero and commutes with \(M\). Comparing the upper-right blocks
+of \(MD\) and \(DM\) yields
+\begin{equation}\label{eq:quaternion-diagonal}
+ p\,\mathsf B_b z=(pz)a\qquad(z\in\mathbb H).
+\end{equation}
+When \(\mathsf B=\ell\), cancellation gives \(bz=za\) for every \(z\).
+Both coefficients are imaginary, so \(a=b=0\), a contradiction.
+Exchanging the parties interchanges the actions and sends
+\((a,b,q)\) to \((b,a,-\bar q)\). This orthogonal exchange preserves
+the frame conditions and reduces the other mixed choice to the one
+just excluded.
+
+\subsection{Both measured actions on the right}
+
+It remains to consider \(\mathsf A=\mathsf B=r\).
+Equation~\eqref{eq:quaternion-diagonal} now gives \(b=a\). Thus each
+frame span contains a simultaneous right multiplication \(D=R_a\)
+with \(a\ne0\), possibly different for different frames. On each
+pair of the frame, \(R_a u=\lambda v\) for some nonzero real
+\(\lambda\). Cancelling \(c\) and \(s\) in~\eqref{eq:quaternion-pair}
+gives the same imaginary unit on the two sides,
+\[
+ \kappa=\bar\alpha\alpha'=\bar\beta\beta'=a/\lambda .
+\]
+In particular the two signs agree within each ordered pair.
+
+Choose \(n\in\operatorname{Im}\mathbb H\) with
+\(\langle n,\kappa\rangle\ne0\) for all twelve pairs. This requires
+avoiding only finitely many proper planes in \(\mathbb R^3\).
+For a real-linear block \(T:\mathbb H\to\mathbb H\) define
+\[
+ D_w(T)=T(1)w-\sum_{e\in\{i,j,k\}}T(e)w e .
+\]
+For an operator \(X\) on \(\mathbb H^2\) put
+\[
+ H(X)=D_1(X_{11}),\qquad Y_n(X)=D_n(X_{12}),\qquad Z(X)=D_1(X_{12}).
+\]
+From \(w-iwi-jwj-kwk=4\operatorname{Re}w\) we get \(D_1(r_a)=0\)
+for imaginary \(a\), and \(D_w(\ell_q)=4q\operatorname{Re}w\).
+Consequently \((H,Y_n)\) vanishes on \(\mathcal T\), while \(Z\)
+takes the value \(4q\) there. In particular,
+\begin{equation}\label{eq:quaternion-output}
+ \dim_{\mathbb R}(H,Y_n)(\mathcal L)\le 12-10=2,\qquad
+ Z(\mathcal T)=\mathbb H .
+\end{equation}
+
+For \(Tz=h\langle g,z\rangle\), expanding \(g\) in the real quaternion
+basis gives \(D_w(T)=hw\bar g\). Applying this to the two terms of
+the blade \(X=u\wedge v\) and using
+\(\alpha'=\alpha\kappa,\ \beta'=\beta\kappa\), we find
+\[
+ \begin{aligned}
+ H(X)&=-2c^2\alpha\kappa\bar\alpha,\\
+ D_w(X_{12})&=cs(\alpha w\overline{\beta'}-\alpha'w\bar\beta)
+             =-cs\alpha(w\kappa+\kappa w)\bar\beta .
+ \end{aligned}
+\]
+Taking \(w=1,n\) and using
+\(n\kappa+\kappa n=-2\langle n,\kappa\rangle\) gives
+\[
+ Z(X)=-2cs\alpha\kappa\bar\beta,\qquad
+ Y_n(X)=2cs\langle n,\kappa\rangle\alpha\bar\beta .
+\]
+Multiplication in the indicated order therefore yields
+\[
+ H(X)Y_n(X)=2c^2\langle n,\kappa\rangle Z(X).
+\]
+
+The products of the two coordinates of points in any real subspace of
+\(\mathbb H^2\) of dimension at most two span at most three real
+dimensions. Indeed, write a point as
+\(\xi(h_1,y_1)+\eta(h_2,y_2)\) with real \(\xi,\eta\).
+Its product is a linear combination of
+\[
+ h_1y_1,\qquad h_1y_2+h_2y_1,\qquad h_2y_2 .
+\]
+Apply this to the joint image in~\eqref{eq:quaternion-output}.
+The multiplier of \(Z(X)\) in the product identity is nonzero on
+every measured blade. All twelve \(Z(X)\) therefore lie in the same
+space of dimension at most three. By linearity this space contains
+\(Z(\mathcal L)\), contradicting \(Z(\mathcal T)=\mathbb H\).
+
+We have excluded all four choices of the measured local halves. Thus
+for every triple of fixed frames there exist simple or zero bivectors
+\(E,F\) with \(L(E+F)=0\) for which at least one of the two equalities
+in (S) fails.
+
+\section{Conclusion and formal statements}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main} and~\ref{thm:rays}]
+Given a list of length at most three, extend it to a triple if necessary.
+The preceding contradiction yields a violating split for that triple.
+Proposition~\ref{prop:split} and its proof give two fixed covariance
+directions, strict positivity and the asserted separation on a punctured
+interval. Restricting the equal laws back to the original list preserves
+all these properties. This proves Theorem~\ref{thm:rays} and the lower
+bound in Theorem~\ref{thm:main} for arbitrary orthogonal settings.
+The four settings of~\cite[Theorem~6.1]{majorana}, with the orientation
+and padding observations of Section~1, give the upper bound.
+\end{proof}
+
+\subsection{Repeated measurements from a fixed menu}
+
+\begin{corollary}\label{cor:menu}
+Fix a menu of at most three settings. For each \(\varepsilon>0\) there are positive definite
+centered Gaussian states \(\rho_0,\rho_1\) within operator distance
+\(\varepsilon\) of \(I/16\) with equal laws for every setting in the menu and distinct
+values \(a_b=\mathcal E_A(\rho_b)\), \(b=0,1\).
+
+The same pair gives
+identical transcript laws for every protocol that measures fresh
+independent copies one at a time, choosing only from this menu.
+At each step the protocol may choose the next setting or stop using
+the past record and a state-independent random seed. The same menu
+applies across all histories and all seeds.
+
+Put \(\Delta=|a_1-a_0|>0\). Every almost surely defined real-valued
+measurable estimate \(Z\) from the seed and record satisfies
+\[
+ \max_{b=0,1}\mathbb E_b |Z-a_b|\ge\frac{\Delta}{2},
+ \qquad
+ \max_{b=0,1}\mathbb E_b (Z-a_b)^2\ge\frac{\Delta^2}{4},
+\]
+where \(\mathbb E_b\) denotes expectation for input \(\rho_b\).
+\end{corollary}
+
+\begin{proof}
+Choose the pair from Theorem~\ref{thm:rays} at one sufficiently small
+positive amplitude. Couple the two experiments using the same seed, including all estimator coins, and an independent sequence of common uniform random variables. Identical past records give the same decision. Upon continuation, use the next uniform variable and a fixed ordering of the sixteen labels to sample the common outcome law of the chosen setting. This reproduces the fresh-copy law in each experiment. After stopping, repeat a stop symbol. An empty menu allows no measurement. Induction gives identical records at every finite step, hence identical entire records even on paths that never stop.
+
+Thus the seed and record have the same joint law, so \(Z\) has a
+common law. For each real \(z\), the average of the two absolute errors is at least
+\(\Delta/2\) by the triangle inequality. The average squared error is
+\((z-(a_0+a_1)/2)^2+\Delta^2/4\). Integrate each inequality against
+the common law and bound the average risk by the larger risk.
+\end{proof}
+
+The gap depends on the chosen pair. This argument allows arbitrary
+reuse of a menu fixed in advance. It supplies no uniform positive
+gap and gives no lower bound for protocols that introduce new frames
+outside that menu. For Gaussian target verification, Zixuan He~\cite[proof of Theorem~2, pp.~5--6]{He} conditions on earlier records of one-mode parity-conserving instruments without shared quantum memory.
+
+\paragraph{Size of the separation near \(I/16\).}
+For the fixed witnesses from a violating split in Section~\ref{sec:split},
+expanding both square roots and then the natural logarithm gives
+\[
+ \mathcal E_A(\rho_E(t))=
+ \frac{c_E}{2}t^2-\frac{2c_E^2+d_E}{8}t^4+O_E(t^6).
+\]
+The expression for \(\rho_F(-t)\) has the same form with \(F\) in
+place of \(E\), since the norm is even in \(t\). Thus the gap is
+asymptotic to \(|c_E-c_F|t^2/2\) if the crossing energies differ,
+and to \(|d_E-d_F|t^4/8\) otherwise. In the latter case (S) fails
+through the second equality. Both statements concern these particular
+directions as \(t\downarrow0\).
+
+\subsection{Formal statements}
+
+Corollary~\ref{cor:menu}, including both risk bounds, and the Taylor expansion are written deductions outside Lean. The supplement \lean{PhysicalRays.lean} verifies the leading term of the signed difference along the fixed directions.
+
+In the Lean namespace
+\lean{MatchingNegativity.GlobalBasis},
+the following results use the physical laws. The two-point matrix in the formal
+Gaussian predicate uses \(-i\Gamma\) off the diagonal. Thus the two
+directions in Theorem~\ref{thm:rays} have two-point entries
+\(-itE\) and \(itF\), respectively. Our \(d_E\) equals four times \lean{localProduct}, so its equality test is unchanged.
+
+\begin{itemize}
+\item \lean{balanced\_fixed\_settings} expands the determinant-one
+condition and quantifies over both density matrices and their Gaussian
+data. It compares traces against all labelled effects.
+\lean{balanced\_fixed\_orthogonal} permits either determinant.
+Both are in \lean{BalancedFixed.lean}.
+\item \lean{balanced\_fixed\_rays} in \lean{BalancedPersistent.lean}
+chooses the four real vectors defining \(E,F\) before quantifying over
+the positive radius. Its small-amplitude condition is eventual on the
+right of zero. It includes positivity, both distances, full laws and
+inequality of the physical logarithmic negativities.
+\end{itemize}
+
+For the separate question of existence and uniqueness from an entire
+admissible covariance, including boundary points, see Tjoa's
+\emph{FermionicLean}~\cite{Tjoa}. Here the collision states are given
+explicitly in Section~\ref{sec:split}.
+
+\begingroup\raggedright
+The proof uses \lean{GlobalSimpleLaw} and \lean{ActualSimpleNorm} for
+the physical reduction, \lean{PhysicalCrossSix} and \lean{ForcedChirality}
+for the rank and local constraints, and \lean{ActualPlaneTests},
+\lean{PhysicalProduct} and \lean{SharedSpace} for the common matrix
+space. The passage to actual measurement rows culminates in
+\lean{ActualExclusion}. \lean{GlobalUpper} imports the four-setting recovery theorem from
+\lean{ActualBalancedFourPVMFinal}. The module \lean{SOThreshold}
+verifies determinant one for the same frames. The written argument uses
+equivalent coordinate calculations in several steps. The precise formal
+claims are the declarations above.
+\par\endgroup
+\begin{thebibliography}{99}\raggedright
+\setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
+\bibitem{majorana} A.~R.~Motavalli.
+\href{https://github.com/alirezmota-zo/majorana-measurements/blob/5d98b45ab9b94128cc2cf7f3d4032f5eeec9d02f/MajoranaMeasurements.tex}{Majorana measurements for fermionic logarithmic negativity}.
+Preprint, 27 December 2026. \href{https://github.com/alirezmota-zo/majorana-measurements/blob/5d98b45ab9b94128cc2cf7f3d4032f5eeec9d02f/MajoranaMeasurements.tex\#L116-L133}{Coordinate count, Theorem~1.1}.
+\href{https://github.com/alirezmota-zo/majorana-measurements/blob/5d98b45ab9b94128cc2cf7f3d4032f5eeec9d02f/MajoranaMeasurements.tex\#L252-L366}{Two-mode calculation and conventions, Sections~4--5}.
+\href{https://github.com/alirezmota-zo/majorana-measurements/blob/5d98b45ab9b94128cc2cf7f3d4032f5eeec9d02f/MajoranaMeasurements.tex\#L370-L467}{Four settings, Theorem~6.1 and Sections~6--7, pp.~6--7}.
+\href{https://github.com/alirezmota-zo/majorana-measurements/blob/5d98b45ab9b94128cc2cf7f3d4032f5eeec9d02f/MajoranaMeasurements.tex\#L940-L944}{Scope, Section~16, p.~15}.
+\bibitem{SSR} H.~Shapourian, K.~Shiozaki and S.~Ryu.
+Partial time-reversal transformation and entanglement negativity in fermionic systems.
+\arx{1611.07536v3}.
+\bibitem{MG} R.~Matsuda and Z.~Gong. Entanglement negativity in free fermions:
+twisted characteristic polynomial, universal bounds, and area laws. \arx{2507.20947v2}.
+\bibitem{AM} A.~R.~Motavalli.
+\href{https://github.com/alirezmota-zo/fermionic-occupation-recovery/blob/4a7d59085baaaf60f68847d4ab9456690ce870b5/FermionicOccupation.tex\#L482-L496}{Fermionic Gaussian entanglement from a single occupation basis:
+signed-count reconstruction and sharp statistical limits}.
+Section~8, omitted crossing pair and spectator extension, 26 December 2026.
+\bibitem{MMO} J.~Majsak, D.~McNulty and M.~Oszmaniec. A simple and efficient joint
+measurement strategy for estimating fermionic observables and Hamiltonians. \arx{2402.19230v3}.
+\bibitem{ENP} Y.~C.~Eldar, D.~Needell and Y.~Plan.
+Unicity conditions for low-rank matrix recovery. \arx{1103.5479}. \S2, pp.~3--4.
+\bibitem{Xu} Z.~Xu. The minimal measurement number for low-rank matrices recovery. \arx{1505.07204}. Lemma~2.1, p.~2.
+\bibitem{JLV} N.~Johnston, B.~Lovitz and A.~Vijayaraghavan.
+A complete hierarchy of linear systems for certifying quantum entanglement of subspaces. \arx{2210.16389}. Theorem~2.
+\bibitem{Atkinson} M.~D.~Atkinson.
+\href{https://doi.org/10.1017/S1446788700023740}{Primitive spaces of matrices of bounded rank. II}.
+J. Austral. Math. Soc. Ser. A \textbf{34} (1983), 306--315.
+\bibitem{BBO} X.~Bonet-Monroig, R.~Babbush and T.~E.~O'Brien.
+Nearly optimal measurement scheduling for partial tomography of quantum states. \arx{1908.05628v3}.
+\bibitem{BFF} R.~Bardenet, M.~Fanuel and A.~Feller.
+On sampling determinantal and Pfaffian point processes on a quantum computer.
+\arx{2305.15851v3}. Proposition~4.9.
+\bibitem{Koshida} S.~Koshida.
+Pfaffian point processes from free fermion algebras: perfectness and conditional measures.
+\arx{2005.02837}. Proposition~1.3 and Section~1.
+\bibitem{RubinH} R.~Rubin.
+What joint measurements buy in testing and estimating invariants of fermionic Gaussian states.
+\arx{2612.19191v2}. Proposition~4.17(i) and Remark~4.18, p.~17.
+\bibitem{FK} S.~Friedland and C.~Krattenthaler.
+\href{https://arxiv.org/html/math/0508498v2\#S5}{2-adic valuations of certain ratios of products of factorials and applications}.
+Linear Algebra Appl. \textbf{426} (2007), 159--189. Corollary~5.4.
+\bibitem{SR} H.~Shapourian and S.~Ryu. Entanglement negativity of fermions:
+monotonicity, separability criterion, and classification of few-mode states. \arx{1804.08637v2}.
+
+\bibitem{Tjoa} E.~Tjoa. FermionicLean.
+\href{https://github.com/etjoa002/FermionicLean/blob/c433a36e59f6f97eb2c4114098b77f9e6a0d9204/verify/Solution.lean\#L1306-L1329}{Sealed.gaussian\_covariance, lines 1306--1329}.
+\bibitem{He} Z.~He.
+\href{https://worldresearchstate.com/research/papers/WRS-P005326/v/1/paper.pdf\#page=5}{Known fermionic Gaussian states can be verified with one adaptive parity-preserving pair gate}.
+WRS-P005326-v1, 10 December 2026. Proof of Theorem~2, pp.~5--6.
+\end{thebibliography}
+\end{document}
